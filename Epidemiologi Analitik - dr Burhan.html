@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔬 Epidemiologi Analitik — dr. Burhan · Blok Public Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#0F766E;--p-deep:#134E4A;--p-mid:#0D9488;--p-light:#8FD3C9;--p-pale:#E6F5F3;
+  --rose:#D4788A;--rose-deep:#A84D60;--rose-pale:#FDE8EC;
+  --mint:#5FB894;--mint-deep:#2F7F63;--mint-pale:#E3F5EC;
+  --peach:#E8A87C;--peach-deep:#B8693A;--peach-pale:#FDF0E6;
+  --sky:#6FA8CF;--sky-deep:#2F6F96;--sky-pale:#E4F1FA;
+  --bg:#F3FAF9;--card:#fff;--text:#14261A;--muted:#4F6B57;--border:#CFE6D6;--shadow:rgba(22,101,52,.14);--alt:#F8FCF9;
+  --th1:#134E4A;--th2:#0F766E;
+  --g1:#134E4A;--g2:#115E59;--g3:#0F766E;--g4:#14B8A6;--g-em:#CCFBF1;
+}
+[data-theme="dark"]{
+  --p:#2DD4BF;--p-deep:#99F6E4;--p-mid:#14B8A6;--p-light:#1F5F59;--p-pale:#112826;
+  --rose:#E58C9E;--rose-deep:#F2A9B7;--rose-pale:#3A1F27;
+  --mint:#6BCBA2;--mint-deep:#8FE0BE;--mint-pale:#173226;
+  --peach:#EDB287;--peach-deep:#F2C29E;--peach-pale:#3A2A1A;
+  --sky:#7CB6DC;--sky-deep:#9CCDEB;--sky-pale:#162B3A;
+  --bg:#0D1710;--card:#142219;--text:#E6F4EA;--muted:#9FC2A9;--border:#25402D;--shadow:rgba(0,0,0,.45);--alt:#111E15;
+  --th1:#1F5F35;--th2:#2C7A47;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.75;transition:background .25s,color .25s}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--g1) 0%,var(--g2) 40%,var(--g3) 72%,var(--g4) 100%);padding:60px 52px 52px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-120px;right:-80px;width:480px;height:480px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::after{content:'';position:absolute;bottom:-100px;left:6%;width:320px;height:320px;border-radius:50%;background:rgba(232,168,124,.12)}
+.hero-eyebrow{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.92);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:20px;position:relative;z-index:1}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(30px,4.5vw,52px);font-weight:900;color:#fff;line-height:1.12;margin-bottom:14px;position:relative;z-index:1}
+.hero h1 em{font-style:italic;color:var(--g-em)}
+.hero-sub{color:rgba(255,255,255,.8);font-size:14.5px;font-weight:300;max-width:620px;line-height:1.7;position:relative;z-index:1}
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:1}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);color:#fff;padding:6px 16px;border-radius:30px;font-size:12px;font-weight:500}
+
+/* NAV */
+.sticky-nav{position:sticky;top:0;z-index:200;background:linear-gradient(90deg,var(--g1),var(--g2));display:flex;align-items:stretch;box-shadow:0 3px 20px rgba(11,59,59,.45)}
+.nav-scroll{display:flex;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-btn{background:none;border:none;color:rgba(214,245,238,.7);font-family:inherit;font-size:12px;font-weight:500;letter-spacing:.4px;padding:13px 17px;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.nav-btn:hover,.nav-btn.active{color:#fff;border-bottom-color:var(--peach)}
+.nav-tools{display:flex;align-items:center;gap:6px;padding:0 10px;border-left:1px solid rgba(255,255,255,.15)}
+.tool-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:20px;padding:5px 12px;font-family:inherit;font-size:12px;cursor:pointer;white-space:nowrap;transition:background .2s}
+.tool-btn:hover{background:rgba(255,255,255,.25)}
+
+/* LAYOUT */
+.container{max-width:960px;margin:0 auto;padding:40px 24px 90px}
+.section{display:none;animation:fadeUp .3s ease}
+.section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.section-heading{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--p-deep);margin-bottom:6px;line-height:1.2}
+.section-desc{color:var(--muted);font-size:13.5px;padding-bottom:16px;border-bottom:2px solid var(--border);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
+.chips a{font-size:11.5px;font-weight:600;color:var(--p-deep);background:var(--p-pale);border:1px solid var(--border);padding:4px 12px;border-radius:20px;cursor:pointer;transition:all .15s}
+.chips a:hover{background:var(--p);color:#fff;border-color:var(--p)}
+.chips-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:100%}
+
+/* CARDS */
+.card{background:var(--card);border-radius:18px;padding:24px 28px;margin-bottom:20px;border:1px solid var(--border);box-shadow:0 2px 14px var(--shadow);scroll-margin-top:70px}
+.card-title{font-family:'Lora',serif;font-size:17px;font-weight:600;color:var(--p-deep);margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card p{font-size:14px;margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.sub{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+
+/* TAGS */
+.tg{display:inline-block;font-family:'DM Sans',sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;border-radius:12px;vertical-align:middle;white-space:nowrap}
+.tg.hy{background:#E8A87C;color:#4A2810}
+.tg.mm{background:#D4788A;color:#fff}
+.tg.ct{background:#C0392B;color:#fff}
+.tg.fa{background:#2F6F96;color:#fff}
+.tg.dr{background:linear-gradient(90deg,#8E44AD,#C070E8);color:#fff}
+.tg.add{background:transparent;border:1px dashed var(--muted);color:var(--muted)}
+
+/* ALERTS */
+.alert{padding:13px 17px;border-radius:11px;margin:13px 0;font-size:13.5px;display:flex;gap:10px;line-height:1.65}
+.alert>div{flex:1}
+.alert-teal{background:var(--p-pale);border-left:4px solid var(--p);color:var(--p-deep)}
+.alert-rose{background:var(--rose-pale);border-left:4px solid var(--rose);color:var(--rose-deep)}
+.alert-mint{background:var(--mint-pale);border-left:4px solid var(--mint);color:var(--mint-deep)}
+.alert-peach{background:var(--peach-pale);border-left:4px solid var(--peach);color:var(--peach-deep)}
+.alert-sky{background:var(--sky-pale);border-left:4px solid var(--sky);color:var(--sky-deep)}
+.alert-icon{flex-shrink:0;font-size:15px;margin-top:1px}
+
+/* DR NOTE */
+.dr-note{background:linear-gradient(135deg,var(--p-pale),var(--peach-pale));border:1.5px solid var(--p-light);border-radius:13px;padding:14px 18px;margin:14px 0;font-size:13.5px;line-height:1.7}
+.dr-note::before{content:'🎤 dr. Burhan menekankan: ';font-weight:700;color:var(--p-deep)}
+
+/* TABLES */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);margin:10px 0 16px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+th{background:linear-gradient(90deg,var(--th1),var(--th2));color:#fff;padding:10px 13px;text-align:left;font-weight:600;font-size:12px;letter-spacing:.3px}
+td{padding:9px 13px;border-bottom:1px solid var(--border);vertical-align:top;font-size:13px}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--alt)}
+tr:hover td{background:var(--p-pale)}
+
+/* GRIDS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:760px){.grid-3,.grid-4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+.mini-card{background:var(--alt);border:1px solid var(--border);border-radius:13px;padding:14px 16px}
+.mini-card h4{font-family:'Lora',serif;font-size:14px;color:var(--p-deep);margin-bottom:6px}
+.mini-card p,.mini-card li{font-size:12.8px;color:var(--muted);line-height:1.6}
+.mini-card ul{padding-left:16px}
+.mini-card .arrow{display:block;margin-top:6px;font-weight:700;color:var(--rose-deep);font-size:12.5px}
+
+.styled-list{list-style:none;padding:0}
+.styled-list li{padding:7px 0 7px 24px;border-bottom:1px solid var(--border);font-size:13.5px;position:relative;line-height:1.65}
+.styled-list li::before{content:'◆';position:absolute;left:0;color:var(--p-light);font-size:9px;top:11px}
+.styled-list li:last-child{border-bottom:none}
+
+/* CLINICAL REASONING */
+.cr-box{background:linear-gradient(135deg,var(--p-pale),var(--sky-pale));border:1.5px solid var(--p-light);border-radius:14px;padding:18px 22px;margin:14px 0}
+.cr-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--p-deep);margin-bottom:10px}
+.cr-steps{counter-reset:cr;list-style:none;padding:0}
+.cr-steps li{counter-increment:cr;padding:7px 0 7px 36px;position:relative;font-size:13.5px;border-bottom:1px solid rgba(46,143,143,.2);line-height:1.65}
+.cr-steps li:last-child{border-bottom:none}
+.cr-steps li::before{content:counter(cr);position:absolute;left:0;top:8px;width:24px;height:24px;background:var(--p-mid);color:#fff;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* FLOW */
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:12px 0}
+.flow .fb{background:var(--p-pale);border:1.5px solid var(--p-light);border-radius:11px;padding:10px 14px;font-size:13px;text-align:center}
+.flow .fb small{display:block;color:var(--muted);font-size:11.5px}
+.flow .fa{text-align:center;color:var(--p);font-size:16px;line-height:1.2;padding:2px 0}
+.flow .fb.warn{background:var(--rose-pale);border-color:var(--rose)}
+.flow .fb.ok{background:var(--mint-pale);border-color:var(--mint)}
+
+/* MNEMONIC */
+.mnemonic{background:linear-gradient(135deg,var(--p-pale),var(--peach-pale));border:2px solid var(--p-light);border-radius:15px;padding:18px 22px;margin:14px 0}
+.mnemonic-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--p-deep);margin-bottom:6px}
+.mnemonic-text{font-family:'Playfair Display',serif;font-size:19px;color:var(--text);font-weight:700}
+.mnemonic-sub{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6}
+
+/* HIGHLIGHTS */
+.hl-t,.hl-r,.hl-m,.hl-p{padding:1px 7px;border-radius:5px;font-weight:600;font-size:13px}
+.hl-t{background:var(--p-pale);color:var(--p-deep)}
+.hl-r{background:var(--rose-pale);color:var(--rose-deep)}
+.hl-m{background:var(--mint-pale);color:var(--mint-deep)}
+.hl-p{background:var(--peach-pale);color:var(--peach-deep)}
+mark{background:#FFE08A;color:#3a2a00;padding:0 2px;border-radius:3px}
+
+/* COLLAPSE */
+.collapse-btn{background:none;border:none;width:100%;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:0;font-family:inherit;color:var(--p-deep);font-weight:600;font-size:14px}
+.collapse-btn .chev{transition:transform .25s;font-size:11px;color:var(--muted)}
+.collapse-btn.open .chev{transform:rotate(180deg)}
+.collapse-body{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.collapse-body.open{display:block;animation:fadeUp .25s ease}
+
+/* COMPARE */
+.compare-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.compare-col{border-radius:13px;padding:16px 18px;border:2px solid}
+.compare-col.left{background:var(--p-pale);border-color:var(--p-light)}
+.compare-col.right{background:var(--rose-pale);border-color:var(--rose)}
+.compare-col h4{font-family:'Lora',serif;font-size:15px;margin-bottom:8px}
+.compare-col.left h4{color:var(--p-deep)}
+.compare-col.right h4{color:var(--rose-deep)}
+.compare-col li{font-size:13px;margin-left:16px;margin-bottom:3px}
+@media(max-width:600px){.compare-wrap{grid-template-columns:1fr}}
+
+/* SOROTAN / BANK TAG */
+.cohort-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 9px;border-radius:6px;margin:1px;color:#fff}
+.cohort-arthron{background:#B8566A}
+.cohort-aorta{background:#3E9C7C}
+.cohort-axon{background:#7A68B8}
+.cohort-ub{background:#C07A3A}
+
+/* GLOSSARY */
+.gl-filter{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:11px;background:var(--card);color:var(--text);font-family:inherit;font-size:14px;margin-bottom:14px}
+.gl{padding:11px 0;border-bottom:1px solid var(--border)}
+.gl:last-child{border-bottom:none}
+.gl b{color:var(--p-deep)}
+.gl span{font-size:13.5px;color:var(--text)}
+
+/* QUIZ */
+.quiz-progress{display:flex;gap:6px;margin-bottom:26px;flex-wrap:wrap}
+.pdot{width:11px;height:11px;border-radius:50%;background:var(--border);transition:background .3s}
+.pdot.ok{background:var(--mint)}
+.pdot.no{background:var(--rose)}
+.quiz-q{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:30px 26px 24px;margin-bottom:26px;position:relative}
+.q-num{position:absolute;top:-12px;left:22px;background:linear-gradient(90deg,var(--th1),var(--rose-deep));color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;padding:4px 16px;border-radius:10px}
+.q-lvl{position:absolute;top:-12px;right:22px;background:var(--peach);color:#4A2810;font-size:11px;font-weight:800;padding:4px 12px;border-radius:10px}
+.q-vignette{background:linear-gradient(135deg,var(--p-pale),var(--peach-pale));border-left:4px solid var(--p-light);border-radius:0 11px 11px 0;padding:14px 17px;font-size:13.5px;line-height:1.7;margin-bottom:16px}
+.q-question{font-weight:600;font-size:14px;margin-bottom:14px}
+.q-opts{display:flex;flex-direction:column;gap:8px}
+.q-opt{background:var(--alt);border:1.5px solid var(--border);border-radius:11px;padding:11px 15px;font-size:13.5px;cursor:pointer;text-align:left;font-family:inherit;display:flex;gap:10px;align-items:flex-start;transition:all .18s;color:var(--text)}
+.q-opt:hover:not(:disabled){border-color:var(--p);background:var(--p-pale)}
+.q-opt .ol{font-weight:700;font-size:12px;min-width:22px;height:22px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.q-opt.correct{background:var(--mint-pale)!important;border-color:var(--mint)!important;color:var(--mint-deep)}
+.q-opt.correct .ol{background:var(--mint);color:#fff}
+.q-opt.wrong{background:var(--rose-pale)!important;border-color:var(--rose)!important;color:var(--rose-deep)}
+.q-opt.wrong .ol{background:var(--rose);color:#fff}
+.q-opt:disabled{cursor:default}
+.q-exp{display:none;margin-top:16px}
+.q-exp.show{display:block;animation:fadeUp .3s ease}
+.rz{border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:13px;line-height:1.65;border-left:3px solid}
+.rz.ok{background:var(--mint-pale);border-color:var(--mint);color:var(--mint-deep)}
+.rz.no{background:var(--alt);border-color:var(--border);color:var(--text)}
+.rz b{display:block;margin-bottom:2px}
+.rz-concept{background:var(--p-pale);border:1.5px solid var(--p-light);border-radius:11px;padding:12px 16px;font-size:13px;margin-top:10px;color:var(--p-deep)}
+.score-card{background:linear-gradient(135deg,var(--g1),var(--g3),var(--g4));color:#fff;border-radius:22px;padding:44px;text-align:center;display:none;margin-top:28px}
+.score-card.show{display:block;animation:fadeUp .4s ease}
+.score-big{font-family:'Playfair Display',serif;font-size:76px;font-weight:900;color:#E1F3F1;line-height:1;margin:10px 0}
+.btn{background:var(--p);color:#fff;border:none;border-radius:30px;padding:10px 24px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:transform .2s,opacity .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--p-pale);color:var(--p-deep);border:1px solid var(--border)}
+.btn.rose{background:var(--rose-deep);color:#fff}
+[data-theme="dark"] .btn.rose{color:#3A1F27}
+.btn-restart{margin-top:22px;background:#fff;color:var(--g1)}
+
+/* FLASHCARD */
+.fc-wrap{max-width:560px;margin:0 auto}
+.fc-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.fc-scene{perspective:1100px;height:290px;margin-bottom:16px}
+.fc{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:2px solid var(--p-light);overflow:auto}
+.fc-front{background:var(--card);font-family:'Lora',serif;font-size:18px;font-weight:600;color:var(--p-deep)}
+.fc-back{background:linear-gradient(135deg,var(--p-pale),var(--mint-pale));transform:rotateY(180deg);font-size:14.5px;line-height:1.7}
+.fc-hint{font-size:11px;color:var(--muted);margin-top:14px;font-family:'DM Sans',sans-serif;font-weight:400}
+.fc-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* FLOATS */
+.fab-stack{position:fixed;bottom:22px;right:22px;z-index:9000;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fab{border:none;border-radius:50px;padding:11px 18px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:#fff;display:flex;align-items:center;gap:8px;box-shadow:0 6px 22px rgba(0,0,0,.28);transition:transform .2s}
+.fab:hover{transform:translateY(-3px)}
+.fab.dr{background:linear-gradient(135deg,#4A1060,#C070E8)}
+.fab.jump{background:linear-gradient(135deg,var(--g1),var(--g3))}
+.pulse{width:9px;height:9px;border-radius:50%;background:#FFB0C0;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.7}}
+.jump-panel{display:none;position:fixed;bottom:130px;right:22px;z-index:9001;background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:12px;width:250px;max-height:60vh;overflow-y:auto;box-shadow:0 10px 36px rgba(0,0,0,.3)}
+.jump-panel.open{display:block;animation:fadeUp .2s ease}
+.jump-panel button{display:block;width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:13px;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--text)}
+.jump-panel button:hover{background:var(--p-pale)}
+.jump-panel button.cur{background:var(--p-pale);color:var(--p-deep);font-weight:700}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,20,20,.82);z-index:99999;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex;animation:fadeUp .3s ease}
+.modal-box{background:linear-gradient(160deg,#1A0A2E,#2E1050);border:2px solid #C070E8;border-radius:24px;max-width:700px;width:100%;max-height:86vh;overflow-y:auto;padding:30px;position:relative;box-shadow:0 20px 60px rgba(180,60,220,.4)}
+.modal-close{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.1);border:none;color:#fff;font-size:18px;width:34px;height:34px;border-radius:50%;cursor:pointer}
+.modal-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#E8D0FF;margin-bottom:6px}
+.modal-sub{color:rgba(255,255,255,.55);font-size:12.5px;margin-bottom:22px}
+.modal-item{background:rgba(255,255,255,.05);border:1px solid rgba(192,112,232,.25);border-radius:12px;padding:16px 16px 12px;margin-bottom:14px;position:relative}
+.modal-item-num{position:absolute;top:-9px;left:14px;background:linear-gradient(90deg,#C070E8,#9B40C8);color:#fff;font-size:10px;font-weight:800;padding:2px 10px;border-radius:10px;letter-spacing:.1em}
+.modal-item-q{color:#E8C8FF;font-weight:600;font-size:13.5px;margin-bottom:5px}
+.modal-item-a{color:rgba(255,255,255,.82);font-size:13px;line-height:1.65}
+.modal-item-a b{color:#A0FFD8}
+
+/* SEARCH */
+.search-overlay{display:none;position:fixed;inset:0;background:rgba(10,20,20,.7);z-index:99998;padding:70px 16px 16px;backdrop-filter:blur(3px)}
+.search-overlay.open{display:block}
+.search-box{max-width:680px;margin:0 auto;background:var(--card);border-radius:18px;border:1.5px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.search-box input{width:100%;border:none;border-bottom:1.5px solid var(--border);padding:16px 20px;font-family:inherit;font-size:15px;background:var(--card);color:var(--text);outline:none}
+.search-res{max-height:60vh;overflow-y:auto}
+.sr{padding:12px 20px;border-bottom:1px solid var(--border);cursor:pointer}
+.sr:hover{background:var(--p-pale)}
+.sr .sr-t{font-weight:700;font-size:13.5px;color:var(--p-deep)}
+.sr .sr-s{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.sr .sr-x{font-size:12.5px;color:var(--text);margin-top:2px}
+.sr-empty{padding:22px;text-align:center;color:var(--muted);font-size:13.5px}
+
+@media(max-width:600px){
+  .hero{padding:36px 20px 32px}.container{padding:26px 14px 90px}.card{padding:18px 18px}
+  .nav-tools .tool-btn span{display:none}
+  .fc-scene{height:320px}
+}
+.fig{margin:16px 0;background:var(--alt);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center}
+.fig svg{width:100%;height:auto;max-height:520px;cursor:zoom-in;display:block;margin:0 auto}
+.fig img{max-width:100%;height:auto;border-radius:9px;cursor:zoom-in;display:block;margin:0 auto}
+.fig-cap{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55;text-align:left}
+.fig-cap::before{content:'🔍 klik gambar untuk memperbesar · ';font-weight:700;color:var(--p)}
+.fig.fml .fig-cap::before{content:none}
+.formula{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-family:'Lora',serif;font-size:15px;color:var(--p-deep);font-weight:600}
+.frac{display:inline-flex;flex-direction:column;align-items:center;font-style:italic;color:var(--text);font-size:14px}
+.frac>span:first-child{padding:0 8px 5px;border-bottom:2px solid var(--p-deep)}.frac>span:last-child{padding:5px 8px 0}
+.lb-overlay{display:none;position:fixed;inset:0;background:rgba(10,5,25,.9);z-index:100000;align-items:center;justify-content:center;flex-direction:column;padding:24px;cursor:zoom-out}
+.lb-overlay.open{display:flex}.lb-box{background:var(--card);border-radius:14px;padding:14px;max-width:96vw;max-height:84vh;overflow:auto}
+.lb-box svg{width:min(1100px,92vw);height:auto}.lb-box img{max-width:92vw;max-height:80vh}.lb-cap{color:#eee;font-size:13px;margin-top:12px;max-width:900px;text-align:center}
+[data-theme="dark"] .hero,[data-theme="dark"] .score-card{border:1px solid rgba(255,255,255,.15)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">🔬 Blok Public Health · Dr. dr. Burhannudin Ichsan, M.Med.Ed., M.Kes. · Kuliah 4</div>
+  <h1>Epidemiologi <em>Analitik</em><br>Desain Studi, OR, RR &amp; Eksperimen</h1>
+  <p class="hero-sub">Dari slide dan rekaman kuliah dr. Burhan. Logikanya: tentukan dulu <b>dari mana peneliti berangkat</b> (paparan & outcome diukur bersamaan → cross sectional; dari kasus mundur ke paparan → case control; dari paparan maju ke outcome → kohort; peneliti yang memberi paparan → eksperimen), lalu pilih ukuran asosiasi (<b>OR</b> atau <b>RR</b>) dan baca signifikansinya dari <b>CI 95%</b>.</p>
+  <div class="hero-pills">
+    <span class="pill">🧭 4 desain utama</span>
+    <span class="pill">🧮 OR = AD/BC</span>
+    <span class="pill">🧮 RR = [A/(A+B)]/[C/(C+D)]</span>
+    <span class="pill">📏 CI 95% melewati 1?</span>
+    <span class="pill">🖼️ 5 ilustrasi</span>
+    <span class="pill">🧠 20 Soal + 34 Flashcard</span>
+  </div>
+</div>
+
+<div class="sticky-nav" id="mainNav">
+  <div class="nav-scroll">
+    <button class="nav-btn active" data-sec="overview" onclick="show('overview')">🏠 Overview</button>
+    <button class="nav-btn" data-sec="cs" onclick="show('cs')">⏸️ Cross Sectional</button>
+    <button class="nav-btn" data-sec="cc" onclick="show('cc')">⏪ Case Control &amp; OR</button>
+    <button class="nav-btn" data-sec="kohort" onclick="show('kohort')">⏩ Kohort &amp; RR</button>
+    <button class="nav-btn" data-sec="eksp" onclick="show('eksp')">🧪 Eksperimental</button>
+    <button class="nav-btn" data-sec="glosarium" onclick="show('glosarium')">📖 Glosarium</button>
+    <button class="nav-btn" data-sec="ringkas" onclick="show('ringkas')">⚡ Ringkasan</button>
+    <button class="nav-btn" data-sec="quiz" onclick="show('quiz')">🧠 Quiz</button>
+    <button class="nav-btn" data-sec="flash" onclick="show('flash')">🃏 Flashcard</button>
+  </div>
+  <div class="nav-tools">
+    <button class="tool-btn" onclick="openSearch()">🔍 <span>Cari</span></button>
+    <button class="tool-btn" id="themeBtn" onclick="toggleTheme()">🌙 <span>Gelap</span></button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ================= OVERVIEW ================= -->
+<div id="sec-overview" class="section active">
+  <h2 class="section-heading">Desain apa ini, dan seberapa kuat buktinya?</h2>
+  <p class="section-desc">Peta desain studi epidemiologi analitik beserta kata kunci soalnya.</p>
+
+  <div class="card" id="c-ov-tujuan" data-t="Tujuan belajar">
+    <div class="card-title">🎯 Tujuan Belajar</div>
+    <ul class="styled-list">
+      <li>Membedakan <b>cross sectional, case control, kohort, eksperimental</b> dari arah penelusuran dan titik mulai.</li>
+      <li>Menyusun tabel 2×2 dengan benar lalu menghitung <b>OR</b> dan <b>RR</b>.</li>
+      <li>Menafsirkan OR/RR (&lt;1 protektif, =1 tidak ada hubungan, &gt;1 risiko) dan signifikansinya dari <b>CI 95%</b>.</li>
+      <li>Menyebut kelebihan & kelemahan tiap desain, serta membedakan eksperimen <b>murni vs kuasi</b>.</li>
+    </ul>
+    <div class="dr-note">Materi ini <b>sangat sering muncul di UKMPPD</b>, ditanyakan di wawancara masuk PPDS (disuruh membaca artikel berbahasa asing lalu ditanya desainnya), dan dipakai saat menilai kekuatan jurnal sebelum memberi terapi.</div>
+  </div>
+
+  <div class="card" id="c-ov-bagan" data-t="Bagan desain penelitian">
+    <div class="card-title">🌳 Bagan Desain Penelitian <span class="tg hy">High yield</span></div>
+    <figure class="fig">
+<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans">
+<g style="stroke:var(--muted);stroke-width:1.5;fill:none">
+<path d="M360 52 V70 H180 V88"/><path d="M360 70 H540 V88"/>
+<path d="M180 120 V138 H90 V156"/><path d="M180 138 H360 V156"/>
+<path d="M360 188 V206 H230 V224"/><path d="M360 206 H360 V224"/><path d="M360 206 H490 V224"/>
+<path d="M90 188 V224"/>
+<path d="M540 120 V138 H480 V156"/><path d="M540 138 H640 V156"/>
+</g>
+<rect x="290" y="20" width="140" height="32" rx="8" style="fill:var(--p-deep)"/><text x="360" y="41" text-anchor="middle" font-size="13" font-weight="700" style="fill:#fff">Desain penelitian</text>
+<rect x="120" y="88" width="120" height="32" rx="8" style="fill:var(--p)"/><text x="180" y="109" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:#fff">Observasional</text>
+<rect x="480" y="88" width="120" height="32" rx="8" style="fill:var(--rose)"/><text x="540" y="109" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:#fff">Eksperimental</text>
+<rect x="40" y="156" width="100" height="32" rx="8" style="fill:var(--sky-pale);stroke:var(--sky)"/><text x="90" y="177" text-anchor="middle" font-size="12" style="fill:var(--text)">Deskriptif</text>
+<rect x="310" y="156" width="100" height="32" rx="8" style="fill:var(--sky-pale);stroke:var(--sky)"/><text x="360" y="177" text-anchor="middle" font-size="12" style="fill:var(--text)">Analitik</text>
+<rect x="420" y="156" width="120" height="32" rx="8" style="fill:var(--rose-pale);stroke:var(--rose)"/><text x="480" y="177" text-anchor="middle" font-size="12" style="fill:var(--text)">Murni (true)</text>
+<rect x="580" y="156" width="120" height="32" rx="8" style="fill:var(--rose-pale);stroke:var(--rose)"/><text x="640" y="177" text-anchor="middle" font-size="12" style="fill:var(--text)">Kuasi (quasi)</text>
+<rect x="20" y="224" width="140" height="46" rx="8" style="fill:var(--peach-pale);stroke:var(--peach)"/><text x="90" y="243" text-anchor="middle" font-size="11.5" style="fill:var(--text)">Cross sectional</text><text x="90" y="260" text-anchor="middle" font-size="11" style="fill:var(--muted)">deskriptif (prevalensi)</text>
+<rect x="170" y="224" width="120" height="46" rx="8" style="fill:var(--peach-pale);stroke:var(--peach)"/><text x="230" y="243" text-anchor="middle" font-size="11.5" style="fill:var(--text)">Cross sectional</text><text x="230" y="260" text-anchor="middle" font-size="11" style="fill:var(--muted)">analitik</text>
+<rect x="300" y="224" width="120" height="46" rx="8" style="fill:var(--peach-pale);stroke:var(--peach)"/><text x="360" y="252" text-anchor="middle" font-size="12" style="fill:var(--text)">Case control</text>
+<rect x="430" y="224" width="120" height="46" rx="8" style="fill:var(--peach-pale);stroke:var(--peach)"/><text x="490" y="252" text-anchor="middle" font-size="12" style="fill:var(--text)">Kohort</text>
+<text x="640" y="214" text-anchor="middle" font-size="11" style="fill:var(--muted)">RCT = eksperimen murni</text>
+<text x="360" y="306" text-anchor="middle" font-size="12" style="fill:var(--muted)">Kekuatan bukti (dosen): cross sectional &lt; case control &lt; kohort &lt; eksperimental</text>
+</svg>
+      <figcaption class="fig-cap">Digambar ulang dari slide 3 (bagan desain penelitian) + penjelasan lisan dosen tentang dua jenis cross sectional dan urutan "kasta" bukti.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card" id="c-ov-arah" data-t="Arah penelusuran tiap desain">
+    <div class="card-title">🧭 Arah Penelusuran: Kunci Membedakan Desain <span class="tg hy">High yield</span> <span class="tg mm">Must memorize</span></div>
+    <figure class="fig">
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans">
+<text x="10" y="34" font-size="13" font-weight="700" style="fill:var(--p-deep)">Cross sectional</text>
+<rect x="250" y="18" width="220" height="30" rx="8" style="fill:var(--peach-pale);stroke:var(--peach)"/>
+<text x="360" y="38" text-anchor="middle" font-size="12" style="fill:var(--text)">paparan + outcome diukur SEKARANG</text>
+<text x="10" y="104" font-size="13" font-weight="700" style="fill:var(--p-deep)">Case control</text>
+<rect x="470" y="88" width="160" height="30" rx="8" style="fill:var(--rose-pale);stroke:var(--rose)"/>
+<text x="550" y="108" text-anchor="middle" font-size="12" style="fill:var(--text)">mulai: kasus vs kontrol</text>
+<rect x="150" y="88" width="160" height="30" rx="8" style="fill:var(--sky-pale);stroke:var(--sky)"/>
+<text x="230" y="108" text-anchor="middle" font-size="12" style="fill:var(--text)">paparan masa lalu?</text>
+<line x1="462" y1="103" x2="326" y2="103" style="stroke:var(--rose);stroke-width:2.5"/><polygon points="318,103 330,97 330,109" style="fill:var(--rose)"/>
+<text x="390" y="96" text-anchor="middle" font-size="11" style="fill:var(--muted)">retrospektif</text>
+<text x="10" y="174" font-size="13" font-weight="700" style="fill:var(--p-deep)">Kohort</text>
+<rect x="150" y="158" width="160" height="30" rx="8" style="fill:var(--sky-pale);stroke:var(--sky)"/>
+<text x="230" y="178" text-anchor="middle" font-size="12" style="fill:var(--text)">mulai: SEHAT, ± paparan</text>
+<rect x="470" y="158" width="160" height="30" rx="8" style="fill:var(--rose-pale);stroke:var(--rose)"/>
+<text x="550" y="178" text-anchor="middle" font-size="12" style="fill:var(--text)">berapa yang sakit?</text>
+<line x1="318" y1="173" x2="454" y2="173" style="stroke:var(--p);stroke-width:2.5"/><polygon points="462,173 450,167 450,179" style="fill:var(--p)"/>
+<text x="390" y="166" text-anchor="middle" font-size="11" style="fill:var(--muted)">prospektif (follow up)</text>
+<text x="10" y="244" font-size="13" font-weight="700" style="fill:var(--p-deep)">Eksperimental</text>
+<rect x="150" y="228" width="160" height="30" rx="8" style="fill:var(--p);stroke:var(--p)"/>
+<text x="230" y="248" text-anchor="middle" font-size="11" style="fill:#fff">PENELITI beri intervensi</text>
+<rect x="470" y="228" width="160" height="30" rx="8" style="fill:var(--rose-pale);stroke:var(--rose)"/>
+<text x="550" y="248" text-anchor="middle" font-size="12" style="fill:var(--text)">ukur hasil</text>
+<line x1="318" y1="243" x2="454" y2="243" style="stroke:var(--p);stroke-width:2.5"/><polygon points="462,243 450,237 450,249" style="fill:var(--p)"/>
+<text x="360" y="288" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">kiri = masa lalu · kanan = masa depan</text>
+</svg>
+      <figcaption class="fig-cap">Skema buatan guide untuk merangkum penjelasan lisan dosen.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card" id="c-ov-matrix" data-t="Matriks perbandingan desain">
+    <div class="card-title">🧩 Matriks Perbandingan Desain <span class="tg mm">Must memorize</span> <span class="tg fa">Sering keluar</span></div>
+    <div class="table-wrap"><table>
+      <tr><th>Aspek</th><th>Cross sectional</th><th>Case control</th><th>Kohort</th></tr>
+      <tr><td>Nama lain</td><td>Studi prevalensi</td><td>Studi retrospektif</td><td>Studi insiden / prospektif</td></tr>
+      <tr><td>Titik mulai</td><td>Populasi, sekali ukur</td><td>Kasus (sakit) &amp; kontrol</td><td>Kelompok <b>sehat</b>, terpapar vs tidak</td></tr>
+      <tr><td>Ukuran</td><td>Prevalensi (PR/OR)</td><td><b>OR</b></td><td><b>RR</b>, incidence rate</td></tr>
+      <tr><td>Kekuatan</td><td>Cepat, murah, perencanaan</td><td>Cepat, murah, <b>penyakit langka</b>, data sekunder, sampel kecil</td><td>Terbaik untuk insidensi &amp; riwayat alamiah, bias informasi kecil</td></tr>
+      <tr><td>Kelemahan</td><td>Tak bisa kausal ("ayam-telur"), hanya kasus selamat, sulit untuk penyakit langka/akut</td><td>Rawan bias recall (data masa lalu) <span class="tg add">Tambahan</span></td><td>Lama, mahal, sampel besar, <b>loss to follow up</b>, etika</td></tr>
+    </table></div>
+    <div class="alert alert-sky"><span class="alert-icon">💡</span><div><b>Kata kunci soal (dari dosen):</b> "cepat & murah" → cross sectional <b>atau</b> case control (lihat kalimat berikutnya) · "penyakit langka/jarang" → <b>case control</b> · "kurang efisien waktu, mahal, insidensi" → <b>kohort</b> · "peneliti memberi perlakuan" → <b>eksperimental</b> · "randomisasi" → eksperimen <b>murni</b>.</div></div>
+  </div>
+
+  <div class="card" id="c-ov-legend" data-t="Legenda penanda">
+    <div class="card-title">🏷️ Legenda</div>
+    <p><span class="tg hy">High yield</span> · <span class="tg mm">Must memorize</span> · <span class="tg ct">Common trap</span> · <span class="tg fa">Sering keluar</span> · <span class="tg dr">Sorotan dosen</span> · <span class="tg add">Tambahan</span></p>
+    <div class="alert alert-sky"><span class="alert-icon">ℹ️</span><div>Blueprint: kuliah 4 Epidemiologi Analitik = <b>4 soal</b>. Nyambung dengan kuliah 5 Epidemiologi Deskriptif (dr. Burhan) dan kuliah 6 EBM (Prof. EM).</div></div>
+  </div>
+</div>
+
+<!-- ================= CROSS SECTIONAL ================= -->
+<div id="sec-cs" class="section">
+  <h2 class="section-heading">⏸️ Cross Sectional (Potong Lintang)</h2>
+  <p class="section-desc">Pengamatan "sepintas" sekali waktu: gambaran sesaat situasi yang diamati.</p>
+
+  <div class="card" id="c-cs-def" data-t="Definisi dan dua jenis cross sectional">
+    <div class="card-title">📘 Definisi &amp; Dua Jenisnya <span class="tg hy">High yield</span> <span class="tg ct">Common trap</span></div>
+    <p>Memotong lintang keadaan yang diteliti; dipakai menguraikan <b>distribusi dan frekuensi</b> karakteristik kesehatan di masyarakat serta <b>asosiasinya</b> dengan variabel lain. Disebut juga <b>penelitian prevalensi</b> (Bustan, 2012).</p>
+    <div class="compare-wrap grid-2">
+      <div class="compare-col left"><h4>Cross sectional deskriptif</h4><p>Hanya <b>mengukur prevalensi</b>. Contoh: prevalensi penyakit X di Surakarta; <b>Youth Risk Behavior Survey</b> (AS, 11.631 siswa kelas 9–12 di 50 negara bagian).</p></div>
+      <div class="compare-col right"><h4>Cross sectional analitik</h4><p><b>Menghubungkan</b> paparan dan outcome yang diukur <b>pada waktu bersamaan</b>. Contoh: paparan asap rokok dan asma/ISPA pada anak, diperiksa sekarang.</p></div>
+    </div>
+    <div class="dr-note">"Cross sectional itu ada dua: yang <b>deskriptif</b> mengukur prevalensi, yang <b>analitik</b> menghubungkan paparan dengan outcome yang diukur bersamaan." Contoh YRBS termasuk cross sectional <b>deskriptif</b>.</div>
+  </div>
+
+  <div class="card" id="c-cs-plus" data-t="Kelebihan dan kelemahan cross sectional">
+    <div class="card-title">⚖️ Kelebihan &amp; Kelemahan <span class="tg mm">Must memorize</span></div>
+    <div class="compare-wrap grid-2">
+      <div class="compare-col left"><h4>Kelebihan</h4><p>• <b>Cepat</b>: cukup sekali pengamatan/wawancara<br>• <b>Murah</b>, bahkan bisa termurah<br>• Berguna untuk <b>perencanaan</b>: lokasi RS, anggaran obat &amp; alat, jenis layanan (prevalensi hipertensi tinggi → stok antihipertensi diperbanyak)<br>• Mengamati kemungkinan hubungan antarvariabel</p></div>
+      <div class="compare-col right"><h4>Kelemahan</h4><p>• <b>Tidak dapat memberi gambaran kausal</b> (hanya asosiasi)<br>• Umumnya hanya menemukan kasus yang <b>selamat</b>, bukan yang meninggal<br>• Sulit untuk penyakit <b>jarang</b><br>• Sulit untuk penyakit <b>akut</b> yang masa inkubasi &amp; sakitnya pendek (point prevalence bisa tak menemukan kasus)</p></div>
+    </div>
+    <div class="dr-note">Dilema <b>ayam dan telur</b>: hubungan merokok dan stres dalam cross sectional, kita tidak tahu mana yang duluan. Stres bisa menyebabkan merokok, merokok bisa menyebabkan stres.</div>
+  </div>
+</div>
+
+<!-- ================= CASE CONTROL ================= -->
+<div id="sec-cc" class="section">
+  <h2 class="section-heading">⏪ Case Control &amp; Odds Ratio</h2>
+  <p class="section-desc">Mulai dari kasus dan kontrol, lalu menelusuri paparan di masa lalu.</p>
+
+  <div class="card" id="c-cc-def" data-t="Definisi case control dan pemilihan kontrol">
+    <div class="card-title">📘 Definisi &amp; Pemilihan Kontrol <span class="tg hy">High yield</span> <span class="tg ct">Common trap</span></div>
+    <p>Disebut juga <b>penelitian retrospektif</b>. Pertama dipilih <b>kasus</b> (penyakit yang diteliti), lalu <b>kontrol</b>; pada keduanya diidentifikasi <b>paparan yang telah terjadi</b>. Kriteria diagnosis kasus dan kontrol harus jelas.</p>
+    <div class="cr-box"><div class="cr-label">Siapa boleh jadi kontrol?</div>Bukan harus orang yang benar-benar sehat. Syaratnya: <b>tidak menderita penyakit yang diteliti</b>, dan penyakit lain yang dimilikinya <b>tidak memengaruhi hasil</b>. Kasus asma → kontrol pasien patah tulang tanpa asma <b>boleh</b>; kontrol pasien jantung (bisa terkait saluran napas) sebaiknya <b>tidak</b>.</div>
+    <div class="alert alert-rose"><span class="alert-icon">⚠️</span><div><b>Trap cross sectional vs case control:</b> kalau paparan masih berlangsung sampai sekarang (masih merokok), desainnya tetap <b>case control</b> bila peneliti <b>memulai dengan menentukan kasus dan kontrol</b> lalu menanyakan paparan masa lalu. Cross sectional tidak diawali pemilihan kasus-kontrol.</div></div>
+  </div>
+
+  <div class="card" id="c-cc-tabel" data-t="Tabel 2x2 dan rumus OR">
+    <div class="card-title">🧮 Tabel 2×2 &amp; Rumus OR <span class="tg hy">High yield</span> <span class="tg mm">Must memorize</span> <span class="tg fa">Sering keluar</span></div>
+    <figure class="fig">
+<svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans">
+<text x="440" y="28" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--p-deep)">KOLOM = penyakit / outcome</text>
+<rect x="300" y="40" width="140" height="36" style="fill:var(--p-pale);stroke:var(--p)"/><text x="370" y="63" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-deep)">Sakit (+)</text>
+<rect x="440" y="40" width="140" height="36" style="fill:var(--p-pale);stroke:var(--p)"/><text x="510" y="63" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-deep)">Tidak sakit (−)</text>
+<rect x="120" y="76" width="180" height="64" style="fill:var(--sky-pale);stroke:var(--sky)"/><text x="210" y="113" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--sky-deep)">Terpapar (+)</text>
+<rect x="120" y="140" width="180" height="64" style="fill:var(--sky-pale);stroke:var(--sky)"/><text x="210" y="177" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--sky-deep)">Tidak terpapar (−)</text>
+<rect x="300" y="76" width="140" height="64" style="fill:var(--peach-pale);stroke:var(--border)"/><text x="370" y="117" text-anchor="middle" font-size="26" font-weight="700" style="fill:var(--peach-deep)">A</text>
+<rect x="440" y="76" width="140" height="64" style="fill:var(--alt);stroke:var(--border)"/><text x="510" y="117" text-anchor="middle" font-size="26" font-weight="700" style="fill:var(--text)">B</text>
+<rect x="300" y="140" width="140" height="64" style="fill:var(--alt);stroke:var(--border)"/><text x="370" y="181" text-anchor="middle" font-size="26" font-weight="700" style="fill:var(--text)">C</text>
+<rect x="440" y="140" width="140" height="64" style="fill:var(--peach-pale);stroke:var(--border)"/><text x="510" y="181" text-anchor="middle" font-size="26" font-weight="700" style="fill:var(--peach-deep)">D</text>
+<text x="60" y="145" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--p-deep)">BARIS =</text>
+<text x="60" y="161" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--p-deep)">paparan</text>
+<text x="360" y="236" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--text)">OR = (A × D) / (B × C)</text>
+<text x="360" y="258" text-anchor="middle" font-size="12" style="fill:var(--muted)">RR = [A/(A+B)] / [C/(C+D)]</text>
+</svg>
+      <figcaption class="fig-cap">Format tabel yang disarankan dosen: kolom = penyakit (kiri +, kanan −), baris = faktor risiko (atas +, bawah −). Kiri atas A, geser kanan B; kiri bawah C, geser kanan D.</figcaption>
+    </figure>
+    <div class="table-wrap"><table>
+      <tr><th>Nilai OR</th><th>Interpretasi</th></tr>
+      <tr><td>OR &lt; 1</td><td>Paparan = <b>faktor protektif</b></td></tr>
+      <tr><td>OR = 1</td><td>Tidak ada hubungan</td></tr>
+      <tr><td>OR &gt; 1</td><td>Paparan = <b>faktor risiko</b></td></tr>
+    </table></div>
+    <p>Bentangan nilai OR: <b>0 sampai tak terhingga</b>.</p>
+    <div class="dr-note">"Ini <b>sering keluar ujian kompetensi</b>." Kalau tabel di soal disusun beda (penyakit di baris), <b>susun ulang dulu</b> ke format kolom = penyakit, baris = paparan, baru hitung.</div>
+  </div>
+
+  <div class="card" id="c-cc-contoh" data-t="Latihan hitung OR">
+    <div class="card-title">✏️ Latihan Hitung OR dari Kuliah <span class="tg mm">Must memorize</span></div>
+    <div class="grid-2">
+      <div class="mini-card"><h4>1. ASI eksklusif &amp; obesitas balita</h4><p>100 balita obes, 100 tidak obes; riwayat ASI ditanya ke ibu.<br>A (ASI+, obes) 20 · B (ASI+, tidak obes) 60<br>C (ASI−, obes) 80 · D (ASI−, tidak obes) 40<br><b>OR = 20×40 / 60×80 = 800/4800 = 0,167</b> → ASI eksklusif <b>faktor protektif</b> (kemungkinan obes 0,167 kali dibanding tidak ASI).</p></div>
+      <div class="mini-card"><h4>2. Makan daging &amp; enteritis nekrotikans</h4><p>Data Bustan: kasus terpapar 50, kasus tidak terpapar 11; kontrol terpapar 16, kontrol tidak 41.<br>Susun ulang: A 50 · B 16 · C 11 · D 41<br><b>OR = 50×41 / 16×11 = 2050/176 = 11,65</b> → makan daging <b>faktor risiko</b>.</p></div>
+    </div>
+    <div class="alert alert-rose"><span class="alert-icon">⚠️</span><div><b>Trap tabel slide:</b> di slide, enteritis (kasus/kontrol) ada di <b>baris</b> dan paparan di <b>kolom</b>. Kalau langsung dimasukkan tanpa menyusun ulang, B dan C tertukar. Untuk OR hasilnya kebetulan sama (perkalian silang simetris), tapi untuk <b>RR</b> hasilnya salah.</div></div>
+  </div>
+
+  <div class="card" id="c-cc-ci" data-t="Signifikansi dengan CI 95 kebotakan">
+    <div class="card-title">📏 Signifikansi dengan CI 95% — "Baldness &amp; Heart Attack" <span class="tg hy">High yield</span> <span class="tg ct">Common trap</span></div>
+    <p>Case control <b>hospital-based</b>, pria ≤55 tahun. Kasus: masuk RS karena <b>infark miokard pertama</b>; kontrol: pria di RS yang sama karena <b>penyakit jantung lain</b>. OR disesuaikan (adjusted) umur.</p>
+    <figure class="fig">
+<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans">
+<line x1="120" y1="190" x2="680" y2="190" style="stroke:var(--muted);stroke-width:1.5"/>
+<g font-size="11" style="fill:var(--muted)" text-anchor="middle"><text x="120" y="208">0</text><text x="195" y="208">1</text><text x="270" y="208">2</text><text x="345" y="208">3</text><text x="420" y="208">4</text><text x="495" y="208">5</text><text x="570" y="208">6</text><text x="645" y="208">7</text></g>
+<line x1="195" y1="20" x2="195" y2="190" style="stroke:var(--rose);stroke-width:2;stroke-dasharray:6 4"/>
+<text x="200" y="30" font-size="11.5" font-weight="700" style="fill:var(--rose-deep)">garis 1</text>
+<text x="10" y="63" font-size="12" style="fill:var(--text)">Frontal</text>
+<line x1="165" y1="58" x2="217.5" y2="58" style="stroke:var(--muted);stroke-width:3"/><rect x="181.5" y="52" width="12" height="12" style="fill:var(--muted)"/>
+<text x="230" y="63" font-size="11.5" style="fill:var(--muted)">0,9 (0,6–1,3) → melewati 1, TIDAK signifikan</text>
+<text x="10" y="113" font-size="12" style="fill:var(--text)">Belakang</text>
+<line x1="210" y1="108" x2="262.5" y2="108" style="stroke:var(--p);stroke-width:3"/><rect x="219" y="102" width="12" height="12" style="fill:var(--p)"/>
+<text x="275" y="113" font-size="11.5" style="fill:var(--p-deep)">1,4 (1,2–1,9) → signifikan, faktor risiko</text>
+<text x="10" y="163" font-size="12" style="fill:var(--text)">Belakang berat</text>
+<line x1="247.5" y1="158" x2="645" y2="158" style="stroke:var(--p);stroke-width:3"/><rect x="364" y="152" width="12" height="12" style="fill:var(--p)"/>
+<text x="400" y="148" font-size="11.5" style="fill:var(--p-deep)">3,4 (1,7–7,0) → signifikan, faktor risiko</text>
+</svg>
+      <figcaption class="fig-cap">Plot dibuat untuk guide dari angka slide (Bustan, 2012); skala linear.</figcaption>
+    </figure>
+    <div class="cr-box"><div class="cr-label">Aturan signifikansi (OR, RR, HR)</div>Bila ada nilai p: <b>p &lt; 0,05</b> = signifikan. Bila tidak ada: lihat <b>CI 95%</b>. Rentang CI <b>tidak melewati angka 1</b> → signifikan; <b>melewati 1</b> → tidak signifikan.</div>
+    <div class="dr-note">Kebotakan frontal OR 0,9 "sebetulnya protektif", tapi karena CI-nya melewati 1, kesimpulannya <b>bukan faktor protektif</b> (tidak signifikan). Bayangkan penggaris: apakah rentang CI menyeberangi angka 1?</div>
+  </div>
+
+  <div class="card" id="c-cc-plus" data-t="Kelebihan case control">
+    <div class="card-title">✅ Kelebihan Case Control <span class="tg mm">Must memorize</span> <span class="tg fa">Sering keluar</span></div>
+    <ul class="styled-list">
+      <li>Kasus mudah didapat → cocok untuk <b>penyakit jarang/langka</b> dan studi klinik (cari pasien HIV di RS jauh lebih mudah daripada survei masyarakat).</li>
+      <li><b>Cepat dan murah</b>, bisa di fasilitas klinik: tidak perlu menunggu, cukup wawancara atau rekam medis.</li>
+      <li>Sudah menunjang hipotesis kausal: paparan diketahui <b>mendahului</b> penyakit → bukti lebih kuat dari cross sectional.</li>
+      <li>Bisa memakai <b>data sekunder</b> (rekam medis).</li>
+      <li>Jumlah subjek <b>lebih kecil</b> dibanding cross sectional dan kohort.</li>
+    </ul>
+    <div class="dr-note">"Kalau ada kata-kata <b>penyakit langka</b>, jawabnya <b>case control</b>. Kurang satu soal bisa tidak lulus." Petunjuk "cepat dan murah" bisa ke cross sectional atau case control, jadi baca kalimat berikutnya.</div>
+  </div>
+</div>
+
+<!-- ================= KOHORT ================= -->
+<div id="sec-kohort" class="section">
+  <h2 class="section-heading">⏩ Kohort &amp; Risiko Relatif</h2>
+  <p class="section-desc">Mulai dari orang sehat yang terpapar dan tidak, diikuti ke depan.</p>
+
+  <div class="card" id="c-kh-def" data-t="Definisi kohort">
+    <div class="card-title">📘 Definisi Kohort <span class="tg hy">High yield</span></div>
+    <p>Disebut juga <b>penelitian insiden</b> atau <b>prospektif</b>. Dimulai dengan memilih kelompok <b>sehat</b>; yang membedakan kelompok adalah <b>paparan</b>. Diikuti waktu tertentu (mis. 5 tahun), lalu dihitung berapa yang sakit dan berapa yang tetap sehat. Ukurannya <b>risiko relatif (RR)</b>; RR = 1 berarti tidak ada hubungan.</p>
+    <div class="compare-wrap grid-2">
+      <div class="compare-col right"><h4>Case control</h4><p>Peneliti <b>memilih yang sakit</b> dan kontrol, lalu menelusuri paparan ke belakang.</p></div>
+      <div class="compare-col left"><h4>Kohort</h4><p>Saat mulai <b>semua sehat</b>; satu kelompok terpapar (mis. merokok), satu tidak; diikuti ke depan.</p></div>
+    </div>
+    <p><span class="tg add">Tambahan</span> Dosen menyebut ada juga <b>kohort retrospektif</b>, tetapi tidak dijelaskan di kuliah (dijanjikan saat bimbingan UKMPPD).</p>
+  </div>
+
+  <div class="card" id="c-kh-rr" data-t="Latihan hitung RR">
+    <div class="card-title">🧮 Rumus &amp; Latihan RR <span class="tg mm">Must memorize</span> <span class="tg fa">Sering keluar</span></div>
+    <figure class="fig fml"><div class="formula"><span>RR =</span><span class="frac"><span>A / (A + B)</span><span>C / (C + D)</span></span></div><figcaption class="fig-cap">Insidens pada terpapar dibagi insidens pada tidak terpapar.</figcaption></figure>
+    <div class="table-wrap"><table>
+      <tr><th>Kohort 1 tahun</th><th>Obes (+)</th><th>Tidak obes (−)</th><th>Total</th></tr>
+      <tr><td>ASI eksklusif (+)</td><td>A = 20</td><td>B = 80</td><td>100</td></tr>
+      <tr><td>Tidak ASI eksklusif (−)</td><td>C = 60</td><td>D = 40</td><td>100</td></tr>
+    </table></div>
+    <p><b>RR = (20/100) / (60/100) = 0,33</b> → ASI eksklusif <b>faktor protektif</b>, sejalan dengan hasil OR pada simulasi case control.</p>
+    <div class="alert alert-rose"><span class="alert-icon">⚠️</span><div><b>Trap rumus:</b> OR = AD/BC (case control). RR = [A/(A+B)]/[C/(C+D)] (kohort). Jangan menghitung RR dari desain case control, karena jumlah kasus dan kontrol ditentukan peneliti, bukan insidens.</div></div>
+  </div>
+
+  <div class="card" id="c-kh-plus" data-t="Kelebihan dan kekurangan kohort">
+    <div class="card-title">⚖️ Kelebihan &amp; Kekurangan Kohort <span class="tg mm">Must memorize</span></div>
+    <div class="compare-wrap grid-2">
+      <div class="compare-col left"><h4>Kelebihan</h4><p>• Desain <b>terbaik</b> untuk menentukan <b>insidensi</b> dan perjalanan penyakit<br>• Mengetahui asosiasi faktor risiko–penyakit<br>• Informasi lengkap faktor risiko &amp; riwayat alamiah<br>• Sangat mereduksi <b>bias informasi</b><br>• Masalah etika <b>lebih sedikit</b> dari eksperimental<br>• Langsung mengukur incidence rate &amp; RR<br>• Mudah dimengerti awam<br>• Bisa meneliti banyak outcome</p></div>
+      <div class="compare-col right"><h4>Kekurangan</h4><p>• Sampel <b>besar</b>, terutama penyakit jarang<br>• Follow up <b>lama</b> (kanker bisa puluhan tahun)<br>• <b>Mahal</b><br>• <b>Loss to follow up</b>/drop out (pindah, meninggal)<br>• Rumit → pilih populasi stabil<br>• Kurang efisien untuk kasus jarang<br>• Perubahan intensitas paparan mengganggu analisis<br>• Masih ada masalah etika (membiarkan subjek terpapar)</p></div>
+    </div>
+    <div class="dr-note">"Kalau ada kata-kata <b>kurang efisien dari segi waktu</b>, arahnya ke <b>kohort</b>." Dosen pernah mereview artikel Scopus berdesain kohort ribuan orang selama bertahun-tahun yang mengaku <b>tanpa loss to follow up</b> — itu tidak logis.</div>
+  </div>
+</div>
+
+<!-- ================= EKSPERIMENTAL ================= -->
+<div id="sec-eksp" class="section">
+  <h2 class="section-heading">🧪 Penelitian Eksperimental</h2>
+  <p class="section-desc">Peneliti yang memberi intervensi; murni vs kuasi, dan jenis-jenis desain kuasi.</p>
+
+  <div class="card" id="c-ex-def" data-t="Eksperimental vs observasional">
+    <div class="card-title">📘 Eksperimental vs Observasional <span class="tg hy">High yield</span> <span class="tg ct">Common trap</span></div>
+    <p>Eksperimental: <b>peneliti melakukan intervensi</b> lalu menganalisis hasilnya. Observasional: yang terjadi pada subjek <b>bukan campur tangan peneliti</b>, terjadi alami.</p>
+    <div class="cr-box"><div class="cr-label">Kasus yang membingungkan (slide)</div>Peneliti membandingkan memori anak SD umum vs SD dengan program tahfidz. Programnya <b>sudah ada dari sekolah</b>, bukan kehendak peneliti → <b>observasional analitik (cross sectional)</b>, bukan eksperimental.</div>
+    <div class="dr-note">Contoh lain: pasien diberi ekstrak kayu manis oleh dokter atas kehendak dokter sendiri → <b>kohort</b>. Peneliti yang meminta dokter memberi ke 50 pasien dan tidak ke 50 lainnya → <b>eksperimental</b>. "Perjalanannya sama, tapi namanya beda, kastanya juga beda." Etika: menyuruh orang merokok demi eksperimen jelas bermasalah, jadi kohort lebih aman.</div>
+  </div>
+
+  <div class="card" id="c-ex-murni" data-t="Eksperimen murni vs kuasi">
+    <div class="card-title">🎲 Murni vs Kuasi <span class="tg hy">High yield</span> <span class="tg mm">Must memorize</span> <span class="tg fa">Sering keluar</span></div>
+    <div class="cr-box"><div class="cr-label">Syarat eksperimental murni (Dahlan, 2014)</div>Harus memenuhi <b>semua</b>: (1) ada <b>intervensi</b>, (2) ada <b>kontrol</b>, (3) <b>randomisasi</b>, (4) ada <b>pengukuran kondisi awal</b>. Satu tidak terpenuhi → <b>kuasi</b>.</div>
+    <div class="table-wrap"><table>
+      <tr><th>Situasi</th><th>Kategori</th></tr>
+      <tr><td>Ada kelompok kontrol + alokasi diundi (randomisasi)</td><td><span class="hl-m">Murni</span> (RCT termasuk di sini)</td></tr>
+      <tr><td>Tidak ada kelompok kontrol</td><td><span class="hl-r">Kuasi</span></td></tr>
+      <tr><td>Ada kontrol tetapi kelompok dipilih langsung, tanpa undian</td><td><span class="hl-r">Kuasi</span></td></tr>
+    </table></div>
+    <p><b>Contoh murni (slide):</b> efek psikoterapi pada enuresis; kontrol tanpa psikoterapi; alokasi random; diukur sebelum dan sesudah → memenuhi keempat syarat.</p>
+    <div class="dr-note">"Perbedaan murni dan kuasi yang paling penting adalah <b>randomisasi</b>." RCT = randomized controlled trial = eksperimental <b>murni</b>.</div>
+  </div>
+
+  <div class="card" id="c-ex-kuasi" data-t="Jenis desain kuasi dan time series">
+    <div class="card-title">🧩 Jenis Desain Kuasi (Murti, 2018)</div>
+    <div class="table-wrap"><table>
+      <tr><th>Desain</th><th>Skema</th><th>Ciri</th></tr>
+      <tr><td>1. One group pre-post test</td><td>E: O1 → X → O2</td><td>Satu kelompok, diukur sebelum dan sesudah</td></tr>
+      <tr><td>2. After only with control</td><td>E: X → O1 (Y) · C̄: O1 (Z)</td><td>Hasil diukur bersamaan setelah perlakuan; alokasi <b>non-random</b>; pengaruh = Y − Z</td></tr>
+      <tr><td>3. Pre-post with control</td><td>E: O1 → X → O2 · C̄: O1 → O2</td><td>Ada pembanding eksternal</td></tr>
+      <tr><td>4. Campuran (mis. time series)</td><td>Kombinasi pembanding internal &amp; eksternal</td><td>Meningkatkan kemampuan inferensi kausal</td></tr>
+    </table></div>
+    <p>Keterangan: E = kelompok intervensi, C̄ = kelompok pembanding, O = pengamatan, X = intervensi.</p>
+    <div class="sub">Time series (rangkaian berkala)</div>
+    <p>Mempelajari frekuensi penyakit/status kesehatan berdasarkan <b>serangkaian pengamatan pada beberapa sekuens waktu</b>. Jenis: (1) dengan pemberian &amp; penghentian intervensi ("ABA"), (2) dengan pembanding ("AB with control"), (3) majemuk berjenjang (multiple staggered).</p>
+  </div>
+</div>
+
+<!-- ================= GLOSARIUM ================= -->
+<div id="sec-glosarium" class="section">
+  <h2 class="section-heading">📖 Glosarium Epidemiologi Analitik</h2>
+  <p class="section-desc">Istilah dari kuliah ini. Ketik untuk menyaring.</p>
+  <div class="card" id="c-gloss" data-t="Glosarium istilah">
+    <input class="gl-filter" id="glFilter" placeholder="🔎 Saring istilah… (mis. OR, kohort, randomisasi)" oninput="filterGl()">
+    <div id="glList"></div>
+  </div>
+</div>
+
+<!-- ================= RINGKASAN ================= -->
+<div id="sec-ringkas" class="section">
+  <h2 class="section-heading">⚡ Ringkasan &amp; Quick Review</h2>
+  <p class="section-desc">Baca ini 10 menit sebelum ujian.</p>
+  <div class="card" id="c-ringkas1" data-t="Ringkasan satu halaman">
+    <div class="card-title">📌 Satu Halaman</div>
+    <ul class="styled-list">
+      <li><b>Cross sectional</b>: paparan & outcome diukur bersamaan; deskriptif (prevalensi) atau analitik; cepat-murah; tak bisa kausal.</li>
+      <li><b>Case control</b>: mulai dari kasus & kontrol, telusuri paparan ke belakang; OR; cocok penyakit langka; cepat-murah; sampel kecil.</li>
+      <li><b>Kohort</b>: mulai dari orang sehat ± paparan, diikuti ke depan; RR; terbaik untuk insidensi; lama, mahal, loss to follow up.</li>
+      <li><b>Eksperimental</b>: peneliti memberi intervensi; murni bila ada intervensi, kontrol, randomisasi, pengukuran awal; selain itu kuasi.</li>
+      <li><b>Tabel 2×2</b>: kolom = penyakit, baris = paparan; A kiri atas, B kanan atas, C kiri bawah, D kanan bawah.</li>
+      <li><b>OR = AD/BC</b>; <b>RR = [A/(A+B)]/[C/(C+D)]</b>; &lt;1 protektif, 1 tidak berhubungan, &gt;1 risiko.</li>
+      <li><b>Signifikan</b> bila p &lt; 0,05 atau CI 95% tidak melewati 1.</li>
+      <li><b>Kasta bukti</b>: cross sectional &lt; case control &lt; kohort &lt; eksperimental.</li>
+    </ul>
+  </div>
+  <div class="card" id="c-rumus" data-t="Angka dan rumus wajib hafal">
+    <div class="card-title">🔢 Angka &amp; Rumus <span class="tg mm">Must memorize</span></div>
+    <div class="table-wrap"><table>
+      <tr><th>Item</th><th>Nilai</th></tr>
+      <tr><td>OR</td><td>(A×D)/(B×C), rentang 0–∞</td></tr>
+      <tr><td>RR</td><td>[A/(A+B)] / [C/(C+D)]</td></tr>
+      <tr><td>ASI–obesitas (case control)</td><td>OR = 20×40/60×80 = 0,167</td></tr>
+      <tr><td>Daging–enteritis</td><td>OR = 50×41/16×11 = 11,65</td></tr>
+      <tr><td>ASI–obesitas (kohort)</td><td>RR = 0,20/0,60 = 0,33</td></tr>
+      <tr><td>Kebotakan frontal</td><td>OR 0,9 (0,6–1,3) → tidak signifikan</td></tr>
+      <tr><td>Kebotakan belakang</td><td>OR 1,4 (1,2–1,9) → signifikan</td></tr>
+      <tr><td>Kebotakan belakang berat</td><td>OR 3,4 (1,7–7,0) → signifikan</td></tr>
+      <tr><td>YRBS</td><td>11.631 siswa kelas 9–12, 50 negara bagian AS</td></tr>
+    </table></div>
+  </div>
+  <div class="card" id="c-sumber" data-t="Sumber dan catatan kejujuran">
+    <div class="card-title">📚 Sumber &amp; Catatan Kejujuran</div>
+    <ul class="styled-list">
+      <li>Slide "Epidemiologi Analitik" (Burhannudin Ichsan, 37 slide; rujukan Bustan 2012, Dahlan 2014, Murti 1997/2018) dan transkrip rekaman kuliah (±1 jam 22 menit).</li>
+      <li>Transkrip speech-to-text ("proseksional" = cross sectional, "kohot" = kohort). Saat menyusun tabel kohort, ucapan dosen sempat berbolak-balik; guide memakai tabel yang konsisten dengan hasil RR 0,33 yang beliau sebut.</li>
+      <li>Semua ilustrasi dibuat untuk guide (bagan desain, arah penelusuran, tabel 2×2, plot CI, rumus RR); slide aslinya berupa teks.</li>
+      <li><span class="tg add">Tambahan</span>: bias recall pada case control, PR pada cross sectional.</li>
+      <li>Semua quiz adalah <b>soal latihan buatan</b>.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= QUIZ ================= -->
+<div id="sec-quiz" class="section">
+  <h2 class="section-heading">🧠 Quiz — Vignette Riset (C1–C4)</h2>
+  <p class="section-desc"><span class="qn"></span> soal latihan buatan. Urutan pilihan diacak setiap kali dimuat. Setelah menjawab, kamu mendapat pembahasan <b>tiap pilihan</b> beserta konsep intinya.</p>
+  <div class="quiz-progress" id="quizProg"></div>
+  <div id="quizBox"></div>
+  <div class="score-card" id="scoreCard">
+    <div style="font-size:40px;margin-bottom:8px">🔬</div>
+    <div class="score-big" id="scoreNum">0</div>
+    <div style="font-size:18px;opacity:.8">/ <span class="qn"></span></div>
+    <p id="scoreMsg" style="margin-top:8px;opacity:.9"></p>
+    <button class="btn btn-restart" onclick="resetQuiz()">🔁 Ulangi &amp; Acak Ulang</button>
+  </div>
+</div>
+
+<!-- ================= FLASHCARD ================= -->
+<div id="sec-flash" class="section">
+  <h2 class="section-heading">🃏 Flashcard — Active Recall</h2>
+  <p class="section-desc">Klik kartu untuk membalik. Tandai "Hafal" atau "Ulang" supaya kartu yang sulit muncul lagi.</p>
+  <div class="fc-wrap">
+    <div class="fc-meta"><span id="fcPos">1 / 1</span><span id="fcStat">Hafal: 0</span></div>
+    <div class="fc-scene"><div class="fc" id="fc" onclick="flipCard()">
+      <div class="fc-face fc-front"><div id="fcQ"></div><div class="fc-hint">klik untuk melihat jawaban</div></div>
+      <div class="fc-face fc-back"><div id="fcA"></div></div>
+    </div></div>
+    <div class="fc-actions">
+      <button class="btn ghost" onclick="fcMove(-1)">◀ Sebelumnya</button>
+      <button class="btn rose" onclick="fcMark(false)">↻ Ulang lagi</button>
+      <button class="btn" onclick="fcMark(true)">✓ Hafal</button>
+      <button class="btn ghost" onclick="fcMove(1)">Berikutnya ▶</button>
+    </div>
+    <div class="fc-actions" style="margin-top:10px">
+      <button class="btn ghost" onclick="fcShuffle()">🔀 Acak</button>
+      <button class="btn ghost" id="fcOnly" onclick="fcToggleOnly()">Tampilkan hanya yang belum hafal: OFF</button>
+      <button class="btn ghost" onclick="fcReset()">♻ Reset</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="search-overlay" id="searchOv" onclick="if(event.target===this)closeSearch()">
+  <div class="search-box">
+    <input id="searchIn" placeholder="🔍 Cari di seluruh materi… (mis. odds ratio, kohort, kuasi)" oninput="doSearch()">
+    <div class="search-res" id="searchRes"><div class="sr-empty">Ketik minimal 2 huruf.</div></div>
+  </div>
+</div>
+
+<div class="lb-overlay" id="lbOv" onclick="closeLb()"><div class="lb-box" id="lbBox"></div><div class="lb-cap" id="lbCap"></div></div>
+
+<div class="jump-panel" id="jumpPanel"></div>
+<div class="fab-stack">
+  <button class="fab jump" onclick="toggleJump()">⚡ Quick Jump</button>
+  <button class="fab dr" onclick="openModal()"><span class="pulse"></span>🎤 Sorotan dr. Burhan</button>
+</div>
+
+<div class="modal-overlay" id="drModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">🎤 Sorotan dr. Burhan</div>
+    <div class="modal-sub">Hal yang ditekankan dosen secara lisan (dari transkrip).</div>
+    <div class="modal-item"><span class="modal-item-num">01</span><div class="modal-item-q">Kenapa materi ini penting?</div><div class="modal-item-a">Sering keluar <b>UKMPPD</b>, ditanyakan saat wawancara <b>PPDS</b>, dan untuk menilai kekuatan jurnal.</div></div>
+    <div class="modal-item"><span class="modal-item-num">02</span><div class="modal-item-q">Cross sectional ada berapa jenis?</div><div class="modal-item-a">Dua: <b>deskriptif</b> (prevalensi) dan <b>analitik</b> (hubungan, diukur bersamaan).</div></div>
+    <div class="modal-item"><span class="modal-item-num">03</span><div class="modal-item-q">Petunjuk "cepat dan murah"?</div><div class="modal-item-a">Cross sectional <b>atau</b> case control; lihat kalimat berikutnya.</div></div>
+    <div class="modal-item"><span class="modal-item-num">04</span><div class="modal-item-q">Petunjuk "penyakit langka"?</div><div class="modal-item-a"><b>Case control</b>.</div></div>
+    <div class="modal-item"><span class="modal-item-num">05</span><div class="modal-item-q">Petunjuk "kurang efisien dari segi waktu"?</div><div class="modal-item-a"><b>Kohort</b>.</div></div>
+    <div class="modal-item"><span class="modal-item-num">06</span><div class="modal-item-q">Cara menyusun tabel 2×2?</div><div class="modal-item-a">Kolom = penyakit (kiri +), baris = paparan (atas +); A, B, C, D searah membaca.</div></div>
+    <div class="modal-item"><span class="modal-item-num">07</span><div class="modal-item-q">Rumus OR dan RR?</div><div class="modal-item-a"><b>OR = AD/BC</b>; <b>RR = [A/(A+B)]/[C/(C+D)]</b>.</div></div>
+    <div class="modal-item"><span class="modal-item-num">08</span><div class="modal-item-q">Bagaimana menilai signifikansi tanpa nilai p?</div><div class="modal-item-a">CI 95% <b>tidak melewati 1</b> → signifikan.</div></div>
+    <div class="modal-item"><span class="modal-item-num">09</span><div class="modal-item-q">Kontrol harus sehat total?</div><div class="modal-item-a">Tidak; asal bukan penyakit yang diteliti dan tidak memengaruhi hasil.</div></div>
+    <div class="modal-item"><span class="modal-item-num">10</span><div class="modal-item-q">Beda murni dan kuasi?</div><div class="modal-item-a"><b>Randomisasi</b> (dan adanya kontrol). RCT = murni.</div></div>
+    <div class="modal-item"><span class="modal-item-num">11</span><div class="modal-item-q">Urutan kasta bukti?</div><div class="modal-item-a">Cross sectional &lt; case control &lt; kohort &lt; eksperimental.</div></div>
+    <button class="btn" style="width:100%;margin-top:6px" onclick="closeModal();show('quiz')">🧠 Langsung ke Quiz →</button>
+  </div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const QUIZ = [
+ {lvl:"C2",topic:"CROSS SECTIONAL",
+  v:"Dinas kesehatan ingin mengetahui proporsi penduduk dewasa yang menderita hipertensi di Kota Surakarta pada tahun ini untuk merencanakan pengadaan obat.",
+  q:"Desain penelitian yang paling tepat adalah…",
+  o:[["Cross sectional deskriptif",true,"Benar. Mengukur prevalensi pada satu waktu, berguna untuk perencanaan obat."],
+     ["Cross sectional analitik",false,"Analitik bila menghubungkan paparan dengan outcome."],
+     ["Case control",false,"Case control mencari hubungan paparan dengan penyakit, bukan prevalensi."],
+     ["Kohort prospektif",false,"Kohort mengukur insidens dengan follow up."],
+     ["Eksperimental kuasi",false,"Tidak ada intervensi."]],
+  k:"Mengukur prevalensi = cross sectional deskriptif."},
+ {lvl:"C3",topic:"CROSS SECTIONAL",
+  v:"Peneliti memeriksa 300 anak SD pada bulan Mei: menanyakan apakah ada anggota keluarga yang merokok di rumah dan sekaligus memeriksa adanya mengi.",
+  q:"Desainnya adalah…",
+  o:[["Cross sectional analitik",true,"Benar. Paparan dan outcome diukur bersamaan dan dihubungkan."],
+     ["Cross sectional deskriptif",false,"Deskriptif hanya mengukur prevalensi."],
+     ["Case control",false,"Tidak diawali pemilihan kasus dan kontrol."],
+     ["Kohort",false,"Tidak ada follow up dari kelompok sehat."],
+     ["Eksperimental murni",false,"Tidak ada intervensi peneliti."]],
+  k:"Paparan + outcome diukur bersamaan dan dihubungkan = cross sectional analitik."},
+ {lvl:"C2",topic:"KELEMAHAN CROSS SECTIONAL",
+  v:"Survei menemukan hubungan antara merokok dan tingkat stres pada mahasiswa, keduanya diukur dengan kuesioner pada hari yang sama.",
+  q:"Kelemahan utama kesimpulan penelitian ini adalah…",
+  o:[["Tidak dapat menentukan hubungan sebab-akibat",true,"Benar. Tidak diketahui mana yang lebih dulu (dilema ayam dan telur)."],
+     ["Membutuhkan follow up bertahun-tahun",false,"Itu kelemahan kohort."],
+     ["Sampel terlalu kecil",false,"Tidak ada informasi tentang sampel."],
+     ["Hanya untuk penyakit langka",false,"Justru cross sectional sulit untuk penyakit langka."],
+     ["Peneliti memberi intervensi",false,"Tidak ada intervensi."]],
+  k:"Cross sectional: asosiasi, bukan kausal."},
+ {lvl:"C3",topic:"CASE CONTROL",
+  v:"Peneliti ingin mengetahui faktor risiko sarkoma Ewing, penyakit yang sangat jarang. Ia mengumpulkan 60 pasien dari beberapa RS rujukan dan 120 pasien tanpa sarkoma, lalu menanyakan paparan radiasi di masa lalu.",
+  q:"Desain penelitian ini adalah…",
+  o:[["Case control",true,"Benar. Dimulai dari kasus dan kontrol, menelusuri paparan masa lalu; cocok untuk penyakit langka."],
+     ["Kohort prospektif",false,"Kohort dimulai dari orang sehat dan tidak efisien untuk penyakit langka."],
+     ["Cross sectional analitik",false,"Tidak diawali pemilihan kasus dan kontrol."],
+     ["Eksperimental kuasi",false,"Tidak ada intervensi."],
+     ["Time series",false,"Tidak ada pengamatan berseri."]],
+  k:"Penyakit langka + mulai dari kasus = case control."},
+ {lvl:"C3",topic:"HITUNG OR",
+  v:"Case control: dari 100 kasus kanker paru, 70 perokok; dari 100 kontrol, 30 perokok.",
+  q:"Nilai odds ratio merokok terhadap kanker paru adalah…",
+  o:[["5,44",true,"Benar. A=70, B=30, C=30, D=70; OR = (70×70)/(30×30) = 4900/900 = 5,44."],
+     ["2,33",false,"Itu 70/30, bukan rumus OR."],
+     ["0,18",false,"Itu kebalikan OR (BC/AD)."],
+     ["1,00",false,"Berarti tidak ada hubungan."],
+     ["0,70",false,"Itu proporsi paparan pada kasus."]],
+  k:"OR = AD/BC; susun kolom = penyakit, baris = paparan."},
+ {lvl:"C3",topic:"HITUNG OR",
+  v:"Case control: 100 balita obes dan 100 tidak obes. Riwayat ASI eksklusif: 20 dari kelompok obes dan 60 dari kelompok tidak obes.",
+  q:"OR dan interpretasinya adalah…",
+  o:[["0,167; ASI eksklusif faktor protektif",true,"Benar. A=20, B=60, C=80, D=40; OR = 800/4800 = 0,167 (<1)."],
+     ["6; ASI eksklusif faktor risiko",false,"Itu kebalikan rumus."],
+     ["0,33; ASI eksklusif faktor protektif",false,"0,33 adalah RR pada simulasi kohort, bukan OR ini."],
+     ["0,167; ASI eksklusif faktor risiko",false,"OR <1 berarti protektif."],
+     ["1; tidak berhubungan",false,"Perhitungan keliru."]],
+  k:"OR <1 = faktor protektif."},
+ {lvl:"C4",topic:"TABEL 2x2",
+  v:"Tabel di soal menempatkan status penyakit di baris (kasus 50 terpapar/11 tidak; kontrol 16 terpapar/41 tidak) dan paparan di kolom.",
+  q:"Langkah dan hasil yang benar adalah…",
+  o:[["Susun ulang lalu OR = 50×41/16×11 = 11,65",true,"Benar. Setelah disusun: A=50, B=16, C=11, D=41."],
+     ["OR = 50×16/11×41 = 1,77",false,"Salah menempatkan sel."],
+     ["OR = 11×16/50×41 = 0,09",false,"Rumus terbalik dan sel salah."],
+     ["RR = 50/66 ÷ 11/52 = 3,58",false,"RR tidak dipakai pada case control."],
+     ["OR tidak bisa dihitung dari tabel ini",false,"Bisa, setelah disusun ulang."]],
+  k:"Kolom = penyakit, baris = paparan; OR = AD/BC."},
+ {lvl:"C3",topic:"SIGNIFIKANSI",
+  v:"Sebuah case control melaporkan OR kopi terhadap penyakit X = 0,8 (CI 95% 0,5–1,4), tanpa nilai p.",
+  q:"Kesimpulan yang benar adalah…",
+  o:[["Tidak signifikan karena CI melewati 1",true,"Benar. Rentang 0,5–1,4 menyeberangi angka 1."],
+     ["Kopi faktor protektif yang signifikan",false,"OR <1 tetapi tidak signifikan."],
+     ["Kopi faktor risiko",false,"OR <1, dan tidak signifikan."],
+     ["Signifikan karena OR <1",false,"Signifikansi dilihat dari CI atau p."],
+     ["Tidak bisa disimpulkan tanpa nilai p",false,"CI 95% cukup untuk menilai signifikansi."]],
+  k:"CI 95% melewati 1 = tidak signifikan."},
+ {lvl:"C4",topic:"SIGNIFIKANSI",
+  v:"Studi kebotakan dan infark miokard: frontal OR 0,9 (0,6–1,3); belakang OR 1,4 (1,2–1,9); belakang berat OR 3,4 (1,7–7,0).",
+  q:"Pernyataan yang benar adalah…",
+  o:[["Belakang dan belakang berat signifikan",true,"Benar. Keduanya OR >1 dan CI tidak melewati 1."],
+     ["Kebotakan frontal faktor protektif signifikan",false,"CI frontal melewati 1."],
+     ["Hanya kebotakan belakang berat yang signifikan",false,"Kebotakan belakang (1,2–1,9) juga signifikan."],
+     ["Ketiganya tidak signifikan",false,"Dua di antaranya signifikan."],
+     ["Ketiganya faktor risiko signifikan",false,"Frontal tidak signifikan."]],
+  k:"OR >1 + CI tidak melewati 1 = faktor risiko signifikan."},
+ {lvl:"C2",topic:"KONTROL",
+  v:"Peneliti case control tentang asma bronkial di RS memilih kontrol dari pasien bangsal yang sama.",
+  q:"Kontrol yang paling tepat adalah…",
+  o:[["Pasien fraktur tanpa asma",true,"Benar. Bukan penyakit yang diteliti dan tidak memengaruhi hasil."],
+     ["Pasien asma derajat ringan",false,"Itu kasus."],
+     ["Pasien PPOK",false,"Penyakit saluran napas dapat memengaruhi hasil."],
+     ["Pasien gagal jantung dengan sesak",false,"Dapat terkait dengan saluran napas."],
+     ["Hanya orang yang benar-benar sehat",false,"Kontrol tidak harus sehat total."]],
+  k:"Kontrol: tidak menderita penyakit yang diteliti dan penyakitnya tidak memengaruhi hasil."},
+ {lvl:"C3",topic:"KOHORT",
+  v:"Peneliti merekrut 1.000 pekerja tambang sehat: 500 terpapar debu silika dan 500 tidak. Mereka diikuti 10 tahun untuk mencatat kejadian TB paru.",
+  q:"Desain dan ukuran asosiasinya adalah…",
+  o:[["Kohort, risiko relatif",true,"Benar. Mulai dari orang sehat berdasarkan paparan, diikuti ke depan; ukurannya RR."],
+     ["Case control, odds ratio",false,"Case control dimulai dari kasus."],
+     ["Cross sectional, prevalensi",false,"Ada follow up."],
+     ["Eksperimental murni",false,"Paparan bukan dari peneliti."],
+     ["Kohort, odds ratio",false,"Kohort memakai RR."]],
+  k:"Mulai sehat ± paparan, follow up = kohort, RR."},
+ {lvl:"C3",topic:"HITUNG RR",
+  v:"Kohort 1 tahun: 100 bayi ASI eksklusif, 20 menjadi obes; 100 bayi tidak ASI eksklusif, 60 menjadi obes.",
+  q:"Nilai RR adalah…",
+  o:[["0,33",true,"Benar. RR = (20/100)/(60/100) = 0,33 → protektif."],
+     ["0,167",false,"Itu OR (AD/BC)."],
+     ["3",false,"Itu kebalikan RR."],
+     ["0,20",false,"Itu insidens pada kelompok ASI saja."],
+     ["1",false,"Berarti tidak ada hubungan."]],
+  k:"RR = [A/(A+B)]/[C/(C+D)]."},
+ {lvl:"C2",topic:"KOHORT",
+  v:"Sebuah artikel menyebut kelemahan desainnya: butuh waktu lama, mahal, sampel besar, dan subjek banyak yang pindah tempat.",
+  q:"Desain yang dimaksud adalah…",
+  o:[["Kohort",true,"Benar. Follow up lama, mahal, loss to follow up."],
+     ["Case control",false,"Case control cepat dan murah."],
+     ["Cross sectional",false,"Cross sectional cepat dan murah."],
+     ["Studi ekologis",false,"Tidak dibahas dalam kuliah."],
+     ["Laporan kasus",false,"Tidak ada follow up kelompok."]],
+  k:"Kurang efisien waktu, mahal, loss to follow up = kohort."},
+ {lvl:"C2",topic:"KOHORT",
+  v:"Seorang peneliti ingin mengetahui insidens dan riwayat alamiah suatu penyakit sekaligus mengurangi bias informasi.",
+  q:"Desain yang paling sesuai adalah…",
+  o:[["Kohort",true,"Benar. Kohort adalah desain terbaik untuk insidensi dan perjalanan penyakit."],
+     ["Cross sectional",false,"Hanya prevalensi."],
+     ["Case control",false,"Tidak mengukur insidens."],
+     ["Laporan kasus",false,"Tidak mengukur insidens."],
+     ["Studi prevalensi",false,"Itu cross sectional."]],
+  k:"Insidens + riwayat alamiah = kohort."},
+ {lvl:"C4",topic:"EKSPERIMEN vs OBSERVASI",
+  v:"Peneliti membandingkan kemampuan memori siswa SD yang sekolahnya memiliki program tahfidz dengan SD umum. Program tahfidz sudah dijalankan sekolah sejak lama.",
+  q:"Desain penelitian ini adalah…",
+  o:[["Observasional analitik (cross sectional)",true,"Benar. Perlakuan bukan kehendak peneliti, sudah ada dari sekolah."],
+     ["Eksperimental murni",false,"Tidak ada intervensi dari peneliti."],
+     ["Eksperimental kuasi",false,"Tetap butuh intervensi peneliti."],
+     ["RCT",false,"Tidak ada randomisasi dan intervensi."],
+     ["Time series",false,"Tidak ada pengamatan berseri."]],
+  k:"Eksperimen hanya bila intervensi kehendak peneliti."},
+ {lvl:"C3",topic:"MURNI vs KUASI",
+  v:"Peneliti memberi ekstrak kayu manis pada 50 pasien DM di puskesmas A dan tidak memberi pada 50 pasien di puskesmas B, dipilih berdasarkan kemudahan akses; gula darah diukur sebelum dan sesudah.",
+  q:"Desainnya adalah…",
+  o:[["Eksperimental kuasi (pre-post with control)",true,"Benar. Ada intervensi dan kontrol, tetapi tanpa randomisasi."],
+     ["Eksperimental murni",false,"Butuh randomisasi."],
+     ["Kohort",false,"Intervensi diberikan atas kehendak peneliti."],
+     ["One group pre-post",false,"Ada kelompok kontrol."],
+     ["Case control",false,"Tidak dimulai dari kasus."]],
+  k:"Tanpa randomisasi → kuasi."},
+ {lvl:"C2",topic:"MURNI vs KUASI",
+  v:"Pasien enuresis dibagi acak menjadi kelompok psikoterapi dan kontrol; frekuensi mengompol diukur sebelum dan sesudah intervensi.",
+  q:"Desainnya adalah…",
+  o:[["Eksperimental murni",true,"Benar. Ada intervensi, kontrol, randomisasi, pengukuran awal."],
+     ["Eksperimental kuasi",false,"Semua syarat murni terpenuhi."],
+     ["Kohort",false,"Ada intervensi peneliti."],
+     ["Cross sectional",false,"Ada intervensi dan follow up."],
+     ["Time series",false,"Bukan pengamatan berseri."]],
+  k:"Intervensi + kontrol + randomisasi + pengukuran awal = murni."},
+ {lvl:"C1",topic:"KUASI",
+  v:"Satu kelompok lansia diukur kadar kolesterolnya, diberi edukasi diet, lalu diukur kembali 3 bulan kemudian tanpa kelompok pembanding.",
+  q:"Desainnya adalah…",
+  o:[["One group pre and post test",true,"Benar. Satu kelompok, O1 → X → O2."],
+     ["After only with control",false,"Ada kontrol dan hanya diukur sesudah."],
+     ["Pre-post with control",false,"Butuh kelompok pembanding."],
+     ["RCT",false,"Tidak ada kontrol dan randomisasi."],
+     ["Kohort",false,"Ada intervensi peneliti."]],
+  k:"Tanpa kontrol → kuasi; satu kelompok pre-post."},
+ {lvl:"C2",topic:"HIERARKI BUKTI",
+  v:"Seorang dokter membaca empat jurnal tentang faktor risiko yang sama dengan desain berbeda.",
+  q:"Urutan kekuatan bukti dari terlemah ke terkuat menurut kuliah adalah…",
+  o:[["Cross sectional < case control < kohort < eksperimental",true,"Benar. Sesuai 'kasta' yang disebut dosen."],
+     ["Case control < cross sectional < kohort < eksperimental",false,"Case control lebih kuat dari cross sectional."],
+     ["Kohort < case control < cross sectional < eksperimental",false,"Terbalik."],
+     ["Eksperimental < kohort < case control < cross sectional",false,"Terbalik total."],
+     ["Cross sectional < kohort < case control < eksperimental",false,"Kohort lebih kuat dari case control."]],
+  k:"Kasta: cross sectional < case control < kohort < eksperimental."},
+ {lvl:"C2",topic:"INTERPRETASI",
+  v:"Sebuah kohort melaporkan RR = 1,0 (CI 95% 0,7–1,4) untuk paparan pestisida terhadap penyakit Y.",
+  q:"Interpretasinya adalah…",
+  o:[["Tidak ada hubungan antara paparan dan penyakit",true,"Benar. RR = 1 dan CI melewati 1."],
+     ["Pestisida faktor risiko",false,"Butuh RR >1 yang signifikan."],
+     ["Pestisida faktor protektif",false,"Butuh RR <1 yang signifikan."],
+     ["Hasil signifikan",false,"CI melewati 1."],
+     ["Harus dihitung ulang dengan OR",false,"Kohort memakai RR."]],
+  k:"RR/OR = 1 → tidak ada hubungan."}
+];
+const FLASH = [
+ ["3 jenis penelitian epidemiologi utama?","Cross sectional, case control, kohort (plus deskriptif dan eksperimental)."],
+ ["Nama lain cross sectional?","Penelitian prevalensi / potong lintang."],
+ ["2 jenis cross sectional?","Deskriptif (prevalensi) dan analitik (hubungan, diukur bersamaan)."],
+ ["4 kelebihan cross sectional?","Cepat, murah, berguna untuk perencanaan, mengamati hubungan antarvariabel."],
+ ["Kelemahan cross sectional?","Tidak kausal, hanya kasus selamat, sulit untuk penyakit jarang dan akut."],
+ ["Contoh cross sectional deskriptif di slide?","Youth Risk Behavior Survey (11.631 siswa, 50 negara bagian AS)."],
+ ["Nama lain case control?","Penelitian retrospektif."],
+ ["Titik mulai case control?","Memilih kasus, lalu kontrol, kemudian telusuri paparan masa lalu."],
+ ["Syarat kontrol?","Bukan penyakit yang diteliti dan penyakit lainnya tidak memengaruhi hasil."],
+ ["Ukuran asosiasi case control?","Odds ratio (OR)."],
+ ["Rumus OR?","(A×D)/(B×C)."],
+ ["Format tabel 2×2 dosen?","Kolom = penyakit (kiri +), baris = paparan (atas +)."],
+ ["Rentang nilai OR?","0 sampai tak terhingga."],
+ ["OR <1, =1, >1?","Protektif, tidak ada hubungan, faktor risiko."],
+ ["OR ASI–obesitas di kuliah?","0,167 → protektif."],
+ ["OR daging–enteritis nekrotikans?","11,65 → faktor risiko."],
+ ["Kelebihan case control?","Penyakit langka, cepat, murah, di klinik, paparan mendahului, data sekunder, sampel kecil."],
+ ["Kata kunci 'penyakit langka'?","Case control."],
+ ["Kata kunci 'cepat dan murah'?","Cross sectional atau case control."],
+ ["Signifikansi dengan CI 95%?","Tidak melewati 1 → signifikan; melewati 1 → tidak."],
+ ["Kebotakan frontal OR 0,9 (0,6–1,3)?","Tidak signifikan."],
+ ["Nama lain kohort?","Penelitian insiden / prospektif."],
+ ["Titik mulai kohort?","Kelompok sehat, dibedakan berdasarkan paparan."],
+ ["Ukuran asosiasi kohort?","Risiko relatif (RR)."],
+ ["Rumus RR?","[A/(A+B)] / [C/(C+D)]."],
+ ["RR ASI–obesitas di kuliah?","0,33 → protektif."],
+ ["Kelebihan utama kohort?","Terbaik untuk insidensi dan riwayat alamiah; bias informasi kecil."],
+ ["Kekurangan kohort?","Sampel besar, lama, mahal, loss to follow up, etika."],
+ ["Kata kunci 'kurang efisien waktu'?","Kohort."],
+ ["Beda eksperimental dan observasional?","Eksperimental: intervensi oleh peneliti."],
+ ["4 syarat eksperimen murni (Dahlan)?","Intervensi, kontrol, randomisasi, pengukuran kondisi awal."],
+ ["RCT termasuk?","Eksperimental murni."],
+ ["4 jenis desain kuasi?","One group pre-post, after only with control, pre-post with control, campuran (time series)."],
+ ["Urutan kasta bukti?","Cross sectional < case control < kohort < eksperimental."]
+];
+const GLOSS = [
+ ["Epidemiologi analitik","Epidemiologi yang menguji hubungan faktor risiko dan penyakit dengan prinsip dan metode tertentu."],
+ ["Cross sectional","Studi potong lintang; paparan dan outcome diukur bersamaan."],
+ ["Prevalensi","Proporsi kasus pada satu titik/periode waktu."],
+ ["Point prevalence","Prevalensi pada satu titik waktu."],
+ ["Case control","Studi retrospektif dari kasus dan kontrol menelusuri paparan."],
+ ["Kasus","Subjek yang menderita penyakit yang diteliti."],
+ ["Kontrol","Subjek tanpa penyakit yang diteliti, sebagai pembanding."],
+ ["Hospital-based","Penelitian yang subjeknya diambil dari rumah sakit."],
+ ["Odds ratio","Ukuran asosiasi case control, AD/BC."],
+ ["Faktor risiko","Paparan dengan OR/RR >1 yang signifikan."],
+ ["Faktor protektif","Paparan dengan OR/RR <1 yang signifikan."],
+ ["Adjusted OR","OR yang disesuaikan untuk variabel perancu (mis. umur)."],
+ ["CI 95%","Interval kepercayaan 95%; signifikan bila tidak melewati 1."],
+ ["Nilai p","Signifikan bila <0,05."],
+ ["Kohort","Studi prospektif dari kelompok sehat berdasarkan paparan."],
+ ["Insidens","Kasus baru dalam periode tertentu."],
+ ["Risiko relatif","Ukuran asosiasi kohort, rasio insidens terpapar/tidak."],
+ ["Loss to follow up","Subjek hilang dari pengamatan kohort."],
+ ["Bias informasi","Kesalahan dalam pengukuran paparan/outcome."],
+ ["Eksperimental","Penelitian dengan intervensi dari peneliti."],
+ ["Observasional","Penelitian tanpa campur tangan peneliti pada paparan."],
+ ["Randomisasi","Alokasi subjek ke kelompok dengan cara acak/undian."],
+ ["Eksperimen murni","Ada intervensi, kontrol, randomisasi, pengukuran awal."],
+ ["Eksperimen kuasi","Eksperimen tanpa salah satu syarat murni (biasanya randomisasi/kontrol)."],
+ ["RCT","Randomized controlled trial, eksperimen murni."],
+ ["One group pre-post","Satu kelompok diukur sebelum dan sesudah intervensi."],
+ ["After only with control","Hasil diukur setelah perlakuan pada kelompok perlakuan dan kontrol non-random."],
+ ["Pre-post with control","Pengukuran sebelum-sesudah dengan kelompok pembanding eksternal."],
+ ["Time series","Pengamatan frekuensi penyakit dalam beberapa sekuens waktu."],
+ ["Kasta bukti","Urutan kekuatan bukti antardesain studi."]
+];
+
+/* ============ UTIL ============ */
+function $(id){return document.getElementById(id);}
+function secName(id){const b=document.querySelector('.nav-btn[data-sec="'+id+'"]');return b?b.textContent.trim():id;}
+function show(id,keep){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.sec===id));
+  $('sec-'+id).classList.add('active');
+  const act=document.querySelector('.nav-btn.active'); if(act) act.scrollIntoView({inline:'center',block:'nearest'});
+  if(!keep) window.scrollTo({top:0,behavior:'smooth'});
+  $('jumpPanel').classList.remove('open'); buildJump();
+}
+function toggle(btn){btn.classList.toggle('open');btn.nextElementSibling.classList.toggle('open');}
+function go(sec,el){show(sec,true);const t=$(el);if(t){setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),60);t.style.outline='3px solid var(--p-light)';setTimeout(()=>t.style.outline='',1800);}}
+function curSec(){const a=document.querySelector('.section.active');return a?a.id.replace('sec-',''):'';}
+
+/* theme */
+function toggleTheme(){
+  const d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',d);
+  $('themeBtn').innerHTML=d==='dark'?'☀️ <span>Terang</span>':'🌙 <span>Gelap</span>';
+  try{localStorage.setItem('ph-burhan-epid-theme',d);}catch(e){}
+}
+(function(){try{const t=localStorage.getItem('ph-burhan-epid-theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');$('themeBtn').innerHTML='☀️ <span>Terang</span>';}}catch(e){}})();
+
+/* chips (quick jump per section) */
+function buildChips(){
+  document.querySelectorAll('.section').forEach(sec=>{
+    const cards=[...sec.querySelectorAll('.card[id]')]; if(cards.length<2) return;
+    const d=document.createElement('div');d.className='chips';
+    d.innerHTML='<span class="chips-label">⚡ Lompat ke</span>';
+    cards.forEach(c=>{const a=document.createElement('a');a.textContent=c.dataset.t||c.id;a.onclick=()=>go(sec.id.replace('sec-',''),c.id);d.appendChild(a);});
+    const desc=sec.querySelector('.section-desc'); desc.insertAdjacentElement('afterend',d);
+  });
+}
+/* jump panel */
+function buildJump(){
+  const p=$('jumpPanel');p.innerHTML='';const cur=curSec();
+  document.querySelectorAll('.nav-btn').forEach(b=>{const x=document.createElement('button');x.textContent=b.textContent.trim();if(b.dataset.sec===cur)x.className='cur';x.onclick=()=>show(b.dataset.sec);p.appendChild(x);});
+}
+function toggleJump(){buildJump();$('jumpPanel').classList.toggle('open');}
+
+/* modal */
+function openModal(){const m=$('drModal');if(!m)return;m.classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){const m=$('drModal');if(m)m.classList.remove('open');document.body.style.overflow='';}
+
+/* glossary */
+function renderGl(list){if(!$('glList'))return;$('glList').innerHTML=list.map(g=>'<div class="gl" data-s="1"><b>'+g[0]+'</b><br><span>'+g[1]+'</span></div>').join('')||'<p style="color:var(--muted)">Tidak ada istilah cocok.</p>';}
+function filterGl(){const q=$('glFilter').value.toLowerCase();renderGl(GLOSS.filter(g=>(g[0]+' '+g[1]).toLowerCase().includes(q)));}
+
+/* search */
+function openSearch(){$('searchOv').classList.add('open');$('searchIn').value='';$('searchRes').innerHTML='<div class="sr-empty">Ketik minimal 2 huruf.</div>';setTimeout(()=>$('searchIn').focus(),50);}
+function closeSearch(){$('searchOv').classList.remove('open');}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function doSearch(){
+  const q=$('searchIn').value.trim().toLowerCase();const box=$('searchRes');
+  if(q.length<2){box.innerHTML='<div class="sr-empty">Ketik minimal 2 huruf.</div>';return;}
+  const out=[];
+  document.querySelectorAll('.card').forEach(c=>{
+    const txt=c.textContent.replace(/\s+/g,' ');const i=txt.toLowerCase().indexOf(q);if(i<0)return;
+    const sec=c.closest('.section').id.replace('sec-','');
+    const t=c.dataset.t||(c.querySelector('.card-title')?c.querySelector('.card-title').textContent:'')||'Kartu';
+    const s=Math.max(0,i-50),e=Math.min(txt.length,i+q.length+90);
+    const sn=esc(txt.slice(s,i))+'<mark>'+esc(txt.slice(i,i+q.length))+'</mark>'+esc(txt.slice(i+q.length,e));
+    out.push({sec,id:c.id,t,sn:(s>0?'…':'')+sn+(e<txt.length?'…':'')});
+  });
+  document.querySelectorAll('.gl').forEach(g=>{const txt=g.textContent;if(txt.toLowerCase().includes(q)){out.push({sec:'glosarium',id:'c-gloss',t:g.querySelector('b').textContent,sn:esc(txt.slice(0,140))});}});
+  box.innerHTML=out.length?'':'<div class="sr-empty">Tidak ditemukan.</div>';
+  out.slice(0,25).forEach(r=>{const d=document.createElement('div');d.className='sr';d.innerHTML='<div class="sr-s">'+secName(r.sec)+'</div><div class="sr-t">'+esc(r.t.replace(/\s+/g,' ').slice(0,80))+'</div><div class="sr-x">'+r.sn+'</div>';d.onclick=()=>{closeSearch();go(r.sec,r.id);};box.appendChild(d);});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();closeModal();const jp=$('jumpPanel');if(jp)jp.classList.remove('open');}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();}});
+
+/* ============ QUIZ ============ */
+let answered={},score=0;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function renderQuiz(){
+  document.querySelectorAll('.qn').forEach(x=>x.textContent=QUIZ.length);
+  answered={};score=0;$('scoreCard').classList.remove('show');
+  $('quizProg').innerHTML=QUIZ.map((_,i)=>'<div class="pdot" id="dot'+i+'"></div>').join('');
+  const L='ABCDE';
+  $('quizBox').innerHTML=QUIZ.map((q,qi)=>{
+    const opts=shuffle(q.o.map((o,i)=>({o,i})));
+    return '<div class="quiz-q" id="q'+qi+'"><div class="q-num">SOAL '+String(qi+1).padStart(2,'0')+' / '+q.topic+'</div><div class="q-lvl">'+q.lvl+'</div>'
+     +'<div class="q-vignette">'+q.v+'</div><p class="q-question">'+q.q+'</p><div class="q-opts">'
+     +opts.map((x,k)=>'<button class="q-opt" data-ok="'+(x.o[1]?1:0)+'" onclick="ans('+qi+',this)"><span class="ol">'+L[k]+'</span><span>'+x.o[0]+'</span></button>').join('')
+     +'</div><div class="q-exp" id="exp'+qi+'">'
+     +opts.map((x,k)=>'<div class="rz '+(x.o[1]?'ok':'no')+'"><b>'+(x.o[1]?'✅ ':'✖ ')+L[k]+(x.o[1]?' — Jawaban benar':' — Kurang tepat')+'</b>'+x.o[2]+'</div>').join('')
+     +'<div class="rz-concept">🧠 <b>Konsep inti:</b> '+q.k+'</div></div></div>';
+  }).join('');
+}
+function ans(qi,btn){
+  if(answered[qi])return;answered[qi]=true;
+  const card=$('q'+qi);const ok=btn.dataset.ok==='1';
+  card.querySelectorAll('.q-opt').forEach(b=>{b.disabled=true;if(b.dataset.ok==='1')b.classList.add('correct');});
+  if(ok){score++;$('dot'+qi).classList.add('ok');}else{btn.classList.add('wrong');$('dot'+qi).classList.add('no');}
+  $('exp'+qi).classList.add('show');
+  if(Object.keys(answered).length===QUIZ.length)setTimeout(showScore,700);
+}
+function showScore(){
+  const sc=$('scoreCard');sc.classList.add('show');$('scoreNum').textContent=score;
+  const m=['Yuk baca ulang tab materinya, kamu pasti bisa! 💪','Lumayan, fokus lagi ke pembahasan tiap pilihan. 📖','Bagus! Tinggal rapikan bagian yang masih salah. 🌟','Hampir sempurna! 🔥','PERFECT! 🩺✨'];
+  const r=score/QUIZ.length;$('scoreMsg').textContent=m[r<=.3?0:r<=.5?1:r<=.75?2:r<1?3:4];
+  sc.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function resetQuiz(){renderQuiz();window.scrollTo({top:0,behavior:'smooth'});}
+
+/* ============ FLASHCARD ============ */
+let fcOrder=[],fcI=0,fcKnown=new Set(),fcOnlyUnknown=false;
+function fcBuild(){fcOrder=FLASH.map((_,i)=>i);if(fcOnlyUnknown)fcOrder=fcOrder.filter(i=>!fcKnown.has(i));fcI=Math.min(fcI,Math.max(0,fcOrder.length-1));}
+function fcRender(){
+  $('fc').classList.remove('flip');
+  if(!fcOrder.length){$('fcQ').innerHTML='🎉 Semua kartu sudah hafal!';$('fcA').innerHTML='';$('fcPos').textContent='0 / 0';}
+  else{const c=FLASH[fcOrder[fcI]];$('fcQ').innerHTML=c[0];$('fcA').innerHTML=c[1];$('fcPos').textContent=(fcI+1)+' / '+fcOrder.length;}
+  $('fcStat').textContent='Hafal: '+fcKnown.size+' / '+FLASH.length;
+}
+function flipCard(){if(fcOrder.length)$('fc').classList.toggle('flip');}
+function fcMove(d){if(!fcOrder.length)return;fcI=(fcI+d+fcOrder.length)%fcOrder.length;fcRender();}
+function fcMark(k){if(!fcOrder.length)return;const id=fcOrder[fcI];if(k)fcKnown.add(id);else fcKnown.delete(id);if(fcOnlyUnknown&&k){fcBuild();fcRender();}else fcMove(1);}
+function fcShuffle(){shuffle(fcOrder);fcI=0;fcRender();}
+function fcToggleOnly(){fcOnlyUnknown=!fcOnlyUnknown;$('fcOnly').textContent='Tampilkan hanya yang belum hafal: '+(fcOnlyUnknown?'ON':'OFF');fcI=0;fcBuild();fcRender();}
+function fcReset(){fcKnown.clear();fcOnlyUnknown=false;$('fcOnly').textContent='Tampilkan hanya yang belum hafal: OFF';fcI=0;fcBuild();fcRender();}
+
+/* ============ INIT ============ */
+if($('glList'))renderGl(GLOSS);
+if($('quizBox'))renderQuiz();
+if($('fc')){fcBuild();fcRender();}
+buildChips();buildJump();
+
+function openLb(el){const b=$('lbBox');b.innerHTML='';b.appendChild(el.cloneNode(true));const c=el.closest('.fig')?.querySelector('.fig-cap');$('lbCap').innerHTML=c?c.innerHTML:'';$('lbOv').classList.add('open');}
+function closeLb(){$('lbOv').classList.remove('open');}
+document.addEventListener('click',e=>{const t=e.target.closest('.fig svg,.fig img');if(t&&!t.closest('#lbOv'))openLb(t);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+</script>
+</body>
+</html>
