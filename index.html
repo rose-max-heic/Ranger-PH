@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blok Public Health · Ranger HQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F8F6;--card:#FFFFFF;--soft:#EAF1EE;--text:#24312E;--muted:#74827E;--line:#DFE7E3;--accent:#5E8C84;--accent-ink:#3F6B63;
+--hi:#D98C6E;--hi-bg:#FBEDE6;--mid:#8FA9C4;--mid-bg:#EAF0F7;--lo:#B7BFBB;--lo-bg:#EFF1F0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root[data-theme="auto"]{--bg:#141A19;--card:#1C2423;--soft:#243130;--text:#E6EEEB;--muted:#93A39E;--line:#2C3937;--accent:#7FB0A6;--accent-ink:#A5D0C6;--hi:#E5A184;--hi-bg:#33261F;--mid:#9DB8D3;--mid-bg:#212B36;--lo:#6E7B77;--lo-bg:#232A29}}
+:root[data-theme="dark"]{--bg:#141A19;--card:#1C2423;--soft:#243130;--text:#E6EEEB;--muted:#93A39E;--line:#2C3937;--accent:#7FB0A6;--accent-ink:#A5D0C6;--hi:#E5A184;--hi-bg:#33261F;--mid:#9DB8D3;--mid-bg:#212B36;--lo:#6E7B77;--lo-bg:#232A29}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:48px 20px 80px}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:8px 0 10px;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:560px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:22px 0 0;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0;margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.tabs{display:flex;background:var(--soft);border-radius:999px;padding:4px}
+.tab{border:0;background:none;font:inherit;font-weight:600;font-size:.82rem;color:var(--muted);padding:7px 16px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--card);color:var(--accent-ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+#q{flex:1;min-width:150px;font:inherit;font-size:.85rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;outline:none}
+#q:focus{border-color:var(--accent)}
+details{margin-top:18px}
+summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:6px 2px}
+summary::-webkit-details-marker{display:none}
+summary h2{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.25rem}
+summary .n{font-size:.78rem;color:var(--muted)}
+summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg)}
+.list{display:grid;gap:8px;margin-top:8px}
+.it{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+a.it:hover{border-color:var(--accent);transform:translateX(3px)}
+.no{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.t{flex:1;min-width:0}
+.t b{display:block;font-weight:600;font-size:.92rem;line-height:1.3}
+.t span{font-size:.76rem;color:var(--muted)}
+.pill{flex:none;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.soon{font-size:.68rem;color:var(--muted);margin-top:2px;display:block}
+.p4 .no,.p4 .pill{background:var(--hi-bg);color:var(--hi)}
+.p2 .no,.p2 .pill{background:var(--mid-bg);color:var(--mid)}
+.p0 .no,.p0 .pill{background:var(--lo-bg);color:var(--muted)}
+.chk{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:#fff;font-size:.8rem;line-height:1;cursor:pointer}
+.done .chk{background:var(--accent);border-color:var(--accent)}
+.done .t b{opacity:.55}
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
+footer{margin-top:56px;text-align:center;font-size:.78rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Ranger HQ · Semester 7</div>
+  <h1>Blok Public Health</h1>
+  <p class="sub">Indeks rangkuman kuliah, disusun berdasarkan topik, prioritas soal ujian blok, dan dosen pengampu.</p>
+  <p class="sub" id="prog" style="margin-top:12px;font-weight:600;color:var(--accent-ink)"></p>
+  <div class="legend">
+    <span><i style="background:var(--hi)"></i>Prioritas tinggi · 4 soal</span>
+    <span><i style="background:var(--mid)"></i>Prioritas sedang · 2 soal</span>
+    <span><i style="background:var(--lo)"></i>Tanpa soal</span>
+  </div>
+  <div class="bar">
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-v="topik">Topik</button>
+      <button class="tab" data-v="prio">Prioritas</button>
+      <button class="tab" data-v="dosen">Dosen</button>
+    </div>
+    <input id="q" type="search" placeholder="Cari kuliah atau dosen">
+  </div>
+  <div id="out"></div>
+  <div class="empty" id="empty">Tidak ada kuliah yang cocok.</div>
+  <footer>Dibuat oleh Ranger HQ · Semester 7 · Blok Public Health</footer>
+</div>
+<script>
+/* Tempel link rangkuman di sini: nomor kuliah : "alamat-file.html" */
+var LINKS = {
+  2: "K.1 Dasar IKM Epidemiologi - dr. Nining.html",
+  3: "K.3 Penyakit Menular Surveilans - dr. Nining.html",
+  4: "Epidemiologi Analitik - dr Burhan.html",
+  5: "K.5 Epidemiologi Deskriptif - dr.Burhan.html",
+  6: "K.6 Epidemiologi Klinik EBM - Prof EM.html",
+  7: "K.7 Promosi Kesehatan - dr. Burhan.html",
+  8: "K.8 Travel Medicine - dr. Iin.html",
+  10: "K.10 Surveilans Gizi - Prof Yuli.html",
+  11: "K.11 Program Gizi Puskesmas - dr. Shoim.html",
+  12: "K.12 Integrasi Layanan Primer - dr. Nining.html",
+  13: "K.13 Analisis Situasi Prioritas Masalah - dr. Shoim.html",
+  14: "K.16 Manajemen Rumah Sakit Audit Medik - dr. Nida.html",
+  15: "K.15 Patient Safety K3RS Risiko - dr. Nida.html",
+  16: "K.14 Manajemen Mutu Berkelanjutan - dr. Nida.html",
+  17: "Global Health SDGs SKN - dr Nining.html",
+  19: "K.19 Kesehatan Lingkungan Risiko - drg. Morita.html",
+  20: "KIA KB dan Strategi Program - Prof Yuli.html",
+  21 & 22: "Pembiayaan Kesehatan dan Asuransi - dr Indri.html",
+  24: "K.24 Pemberdayaan Keluarga Masyarakat - Dr. Yusuf.html",
+  25: "Manajemen Risiko Bencana - dr Asri.html",
+  26: "Pengelolaan Praktik Klinis FKTP - dr Asri.html",
+  28: "K.28 Hidup Bermasyarakat dalam Islam - dr. Retno.html",
+  29: "K.29 Keadilan Alokasi Sumber Daya - dr. Nida.html",
+};
+
+/* [no, judul, topik, dosen, jumlah soal] */
+var D = [
+[1,"Pengantar Blok Public Health",0,"Nining Lestari",0],
+[2,"Dasar Kesehatan Masyarakat, Epidemiologi, dan Biostatistik",1,"Nining Lestari",4],
+[3,"Surveilans Epidemiologi, Investigasi KLB, dan Respons Wabah",1,"Nining Lestari",4],
+[4,"Epidemiologi Analitik: Faktor Risiko dan Hubungan Kausal",1,"Burhannudin Ichsan",4],
+[5,"Epidemiologi Deskriptif: Orang, Tempat, Waktu",1,"Burhannudin Ichsan",4],
+[6,"Epidemiologi Klinik dan Kedokteran Berbasis Bukti",1,"EM Sutrisna",4],
+[7,"Promosi Kesehatan, Pendidikan Kesehatan, dan Media Edukasi",2,"Burhannudin Ichsan",4],
+[8,"Kedokteran Pariwisata dan Pencegahan Risiko Pelaku Perjalanan",2,"Iin Novita Nurhidayati",4],
+[9,"Program Imunisasi, KIPI, dan Rantai Dingin",2,"Siti Sulastijah",4],
+[24,"Pemberdayaan Keluarga dan Masyarakat (Promotif-Preventif)",2,"Yusuf Alam Romadhon",2],
+[10,"Surveilans Gizi, Analisis Masalah, dan Perencanaan Program Gizi",3,"Yuli Kusumawati",4],
+[11,"Implementasi dan Evaluasi Program Gizi di Puskesmas",3,"M. Shoim Dasuki",4],
+[20,"Kesehatan Ibu dan Anak serta Keluarga Berencana",3,"Yuli Kusumawati",4],
+[12,"Integrasi Layanan Primer (ILP) berbasis Siklus Hidup dan Klaster",4,"Nining Lestari",4],
+[13,"Analisis Situasi, Prioritas Masalah, dan Perencanaan Intervensi",4,"M. Shoim Dasuki",4],
+[22,"Pelayanan FKTP-FKTRL dalam Era JKN: Gatekeeping dan Rujukan",4,"Indriyati Oktaviano",4],
+[26,"Pengelolaan Praktik Klinis di FKTP: Administrasi dan Rekam Medis",4,"Asri Alfajri",4],
+[14,"Manajemen Rumah Sakit: Tata Kelola, Mutu, dan Efisiensi",5,"Nida Faradisa Fauziyah",4],
+[15,"Kesehatan Kerja, Keselamatan Pasien, dan Manajemen Risiko",5,"Nida Faradisa Fauziyah",4],
+[16,"Manajemen Mutu Pelayanan dan Peningkatan Mutu Berkelanjutan",5,"Nida Faradisa Fauziyah",4],
+[17,"Global Health dan Sustainable Development Goals",6,"Nining Lestari",4],
+[18,"Sistem Kesehatan Nasional dan Analisis Kebijakan",6,"Tri Tuti Rahayu",4],
+[21 & 22,"Pembiayaan Kesehatan dan Asuransi Kesehatan",6,"Indriyati Oktaviano",4],
+[23,"Regulasi JKN dan BPJS Kesehatan",6,"Kepala BPJS Surakarta",4],
+[19,"Kesehatan Lingkungan: Bahaya, Risiko, dan Pengendalian",7,"Morita Sari",4],
+[25,"Manajemen Risiko Bencana dan Kedaruratan Kesehatan",7,"Asri Alfajri",4],
+[27,"Manajemen Informasi Kesehatan dan Pemanfaatan Data",7,"M. Shoim Dasuki",4],
+[28,"Hidup Bermasyarakat dalam Islam (Muamalah / Ta’awun)",8,"Retno Sintowati",2],
+[29,"Keadilan Alokasi Sumber Daya Kesehatan yang Terbatas",8,"Nida Faradisa Fauziyah",2]
+];
+var TOPIK = ["Pengantar","Epidemiologi dan Biostatistik","Promosi dan Pencegahan","Gizi serta Kesehatan Ibu dan Anak","Layanan Primer dan Puskesmas","Manajemen RS dan Mutu","Sistem Kesehatan, Kebijakan, dan JKN","Lingkungan, Bencana, dan Informasi","Etika dan Keadilan"];
+var PRIO = [[4,"Prioritas tinggi","4 soal · 100 menit"],[2,"Prioritas sedang","2 soal · 50 menit"],[0,"Tanpa soal","Pengantar blok"]];
+var view = "topik";
+/* tanda sudah dibaca disimpan di browser masing-masing (localStorage) */
+var READ = {};
+try { READ = JSON.parse(localStorage.getItem("ph-read") || "{}"); } catch(e) {}
+
+function item(d){
+  var no=d[0], p="p"+d[4]+(READ[no]?" done":""), href=LINKS[no];
+  var pill = d[4] ? d[4]+" soal" : "Pengantar";
+  var inner = '<div class="no">'+no+'</div><div class="t"><b>'+d[1]+'</b><span>'+d[3]+'</span>'+(href?'':'<em class="soon" style="font-style:normal">rangkuman segera</em>')+'</div><div class="pill">'+pill+'</div><button class="chk" data-no="'+no+'" title="Tandai sudah dibaca" aria-label="Tandai sudah dibaca">'+(READ[no]?"✓":"")+'</button>';
+  return href ? '<a class="it '+p+'" href="'+encodeURI(href)+'">'+inner+'</a>' : '<div class="it '+p+'">'+inner+'</div>';
+}
+function section(title, note, rows){
+  if(!rows.length) return "";
+  return '<details open><summary><h2>'+title+'</h2><span class="n">'+note+'</span></summary><div class="list">'+rows.map(item).join("")+'</div></details>';
+}
+function render(){
+  var q=document.getElementById("q").value.trim().toLowerCase();
+  var rows=D.filter(function(d){return !q || (d[1]+" "+d[3]+" "+d[0]).toLowerCase().indexOf(q)>-1;});
+  var h="";
+  if(view==="topik"){
+    TOPIK.forEach(function(t,i){var r=rows.filter(function(d){return d[2]===i;}); h+=section(t, r.length+" kuliah", r);});
+  } else if(view==="prio"){
+    PRIO.forEach(function(p){var r=rows.filter(function(d){return d[4]===p[0];}); h+=section(p[1], r.length+" kuliah · "+p[2], r);});
+  } else {
+    var names=[]; D.forEach(function(d){if(names.indexOf(d[3])<0)names.push(d[3]);});
+    names.forEach(function(n){var r=rows.filter(function(d){return d[3]===n;}); h+=section(n, r.length+" kuliah", r);});
+  }
+  document.getElementById("out").innerHTML=h;
+  document.getElementById("empty").style.display=rows.length?"none":"block";
+  document.getElementById("prog").textContent=Object.keys(READ).length+" dari "+D.length+" kuliah sudah dibaca";
+}
+document.getElementById("tabs").addEventListener("click",function(e){
+  var b=e.target.closest(".tab"); if(!b) return;
+  view=b.dataset.v;
+  document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t===b);});
+  render();
+});
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("out").addEventListener("click",function(e){
+  var b=e.target.closest(".chk"); if(!b) return;
+  e.preventDefault();
+  var n=b.dataset.no;
+  if(READ[n]) delete READ[n]; else READ[n]=1;
+  try { localStorage.setItem("ph-read",JSON.stringify(READ)); } catch(x) {}
+  render();
+});
+render();
+</script>
+</body>
+</html>
