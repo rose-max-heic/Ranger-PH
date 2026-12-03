@@ -36,7 +36,7 @@ details[open] summary::after{transform:rotate(225deg)}
 .list{display:grid;gap:8px;margin-top:8px}
 .it{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
 a.it:hover{border-color:var(--accent);transform:translateX(3px)}
-.no{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.no{flex:none;min-width:34px;padding:0 8px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:.85rem}
 .t{flex:1;min-width:0}
 .t b{display:block;font-weight:600;font-size:.92rem;line-height:1.3}
 .t span{font-size:.76rem;color:var(--muted)}
@@ -56,7 +56,7 @@ footer{margin-top:56px;text-align:center;font-size:.78rem;color:var(--muted)}
 <div class="wrap">
   <div class="eyebrow">Ranger HQ · Semester 7</div>
   <h1>Blok Public Health</h1>
-  <p class="sub">Indeks rangkuman kuliah, disusun berdasarkan topik, prioritas soal ujian blok, dan dosen pengampu.</p>
+  <p class="sub">Indeks rangkuman kuliah, disusun berdasarkan topik, prioritas soal ujian blok, atau dosen pengampu.</p>
   <p class="sub" id="prog" style="margin-top:12px;font-weight:600;color:var(--accent-ink)"></p>
   <div class="legend">
     <span><i style="background:var(--hi)"></i>Prioritas tinggi · 4 soal</span>
@@ -95,7 +95,7 @@ var LINKS = {
   17: "Global Health SDGs SKN - dr Nining.html",
   19: "K.19 Kesehatan Lingkungan Risiko - drg. Morita.html",
   20: "KIA KB dan Strategi Program - Prof Yuli.html",
-  21&22: "Pembiayaan Kesehatan dan Asuransi - dr Indri.html",
+  21: "Pembiayaan Kesehatan dan Asuransi - dr Indri.html",
   24: "K.24 Pemberdayaan Keluarga Masyarakat - Dr. Yusuf.html",
   25: "Manajemen Risiko Bencana - dr Asri.html",
   26: "Pengelolaan Praktik Klinis FKTP - dr Asri.html",
@@ -120,14 +120,13 @@ var D = [
 [20,"Kesehatan Ibu dan Anak serta Keluarga Berencana",3,"Yuli Kusumawati",4],
 [12,"Integrasi Layanan Primer (ILP) berbasis Siklus Hidup dan Klaster",4,"Nining Lestari",4],
 [13,"Analisis Situasi, Prioritas Masalah, dan Perencanaan Intervensi",4,"M. Shoim Dasuki",4],
-[22,"Pelayanan FKTP-FKTRL dalam Era JKN: Gatekeeping dan Rujukan",4,"Indriyati Oktaviano",4],
 [26,"Pengelolaan Praktik Klinis di FKTP: Administrasi dan Rekam Medis",4,"Asri Alfajri",4],
 [14,"Manajemen Rumah Sakit: Tata Kelola, Mutu, dan Efisiensi",5,"Nida Faradisa Fauziyah",4],
 [15,"Kesehatan Kerja, Keselamatan Pasien, dan Manajemen Risiko",5,"Nida Faradisa Fauziyah",4],
 [16,"Manajemen Mutu Pelayanan dan Peningkatan Mutu Berkelanjutan",5,"Nida Faradisa Fauziyah",4],
 [17,"Global Health dan Sustainable Development Goals",6,"Nining Lestari",4],
 [18,"Sistem Kesehatan Nasional dan Analisis Kebijakan",6,"Tri Tuti Rahayu",4],
-[21&22,"Pembiayaan Kesehatan dan Asuransi Kesehatan",6,"Indriyati Oktaviano",4],
+[21,"Pembiayaan Kesehatan dan Asuransi Kesehatan",6,"Indriyati Oktaviano",4],
 [23,"Regulasi JKN dan BPJS Kesehatan",6,"Kepala BPJS Surakarta",4],
 [19,"Kesehatan Lingkungan: Bahaya, Risiko, dan Pengendalian",7,"Morita Sari",4],
 [25,"Manajemen Risiko Bencana dan Kedaruratan Kesehatan",7,"Asri Alfajri",4],
@@ -138,14 +137,15 @@ var D = [
 var TOPIK = ["Pengantar","Epidemiologi dan Biostatistik","Promosi dan Pencegahan","Gizi serta Kesehatan Ibu dan Anak","Layanan Primer dan Puskesmas","Manajemen RS dan Mutu","Sistem Kesehatan, Kebijakan, dan JKN","Lingkungan, Bencana, dan Informasi","Etika dan Keadilan"];
 var PRIO = [[4,"Prioritas tinggi","4 soal · 100 menit"],[2,"Prioritas sedang","2 soal · 50 menit"],[0,"Tanpa soal","Pengantar blok"]];
 var view = "topik";
+var NOLAB = {21:"21&amp;22"}; /* kuliah yang digabung: nomor kunci → label di kartu */
 /* tanda sudah dibaca disimpan di browser masing-masing (localStorage) */
 var READ = {};
 try { READ = JSON.parse(localStorage.getItem("ph-read") || "{}"); } catch(e) {}
 
 function item(d){
   var no=d[0], p="p"+d[4]+(READ[no]?" done":""), href=LINKS[no];
-  var pill = d[4] ? d[4]+" soal" : "Pengantar";
-  var inner = '<div class="no">'+no+'</div><div class="t"><b>'+d[1]+'</b><span>'+d[3]+'</span>'+(href?'':'<em class="soon" style="font-style:normal">rangkuman segera</em>')+'</div><div class="pill">'+pill+'</div><button class="chk" data-no="'+no+'" title="Tandai sudah dibaca" aria-label="Tandai sudah dibaca">'+(READ[no]?"✓":"")+'</button>';
+  var pill = d[4] ? (no===21 ? "8 soal" : d[4]+" soal") : "Pengantar";
+  var inner = '<div class="no">'+(NOLAB[no]||no)+'</div><div class="t"><b>'+d[1]+'</b><span>'+d[3]+'</span>'+(href?'':'<em class="soon" style="font-style:normal">rangkuman segera</em>')+'</div><div class="pill">'+pill+'</div><button class="chk" data-no="'+no+'" title="Tandai sudah dibaca" aria-label="Tandai sudah dibaca">'+(READ[no]?"✓":"")+'</button>';
   return href ? '<a class="it '+p+'" href="'+encodeURI(href)+'">'+inner+'</a>' : '<div class="it '+p+'">'+inner+'</div>';
 }
 function section(title, note, rows){
@@ -154,7 +154,7 @@ function section(title, note, rows){
 }
 function render(){
   var q=document.getElementById("q").value.trim().toLowerCase();
-  var rows=D.filter(function(d){return !q || (d[1]+" "+d[3]+" "+d[0]).toLowerCase().indexOf(q)>-1;});
+  var rows=D.filter(function(d){return !q || (d[1]+" "+d[3]+" "+d[0]+" "+(NOLAB[d[0]]||"")).toLowerCase().indexOf(q)>-1;});
   var h="";
   if(view==="topik"){
     TOPIK.forEach(function(t,i){var r=rows.filter(function(d){return d[2]===i;}); h+=section(t, r.length+" kuliah", r);});
